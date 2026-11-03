@@ -14,6 +14,9 @@ public class ClickManager : MonoBehaviour
 
     private void Update()
     {
+        if (UnityEngine.EventSystems.EventSystem.current != null &&
+            UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
+            return;
         if (!Input.GetMouseButtonDown(0))
             return;
 
@@ -56,9 +59,12 @@ public class ClickManager : MonoBehaviour
 
     private void TryGettingItem(ItemData item)
     {
-        if (item.requiredItemID == -1)
+        if (item.requiredItemID == -1 || GameManager.collectedItems.Contains(item))
         {
-            Debug.Log("Interacted with item: " + item.itemID);
+            GameManager.collectedItems.Add(item);
+            foreach(GameObject g in item.objectsToRemove)
+                Destroy(g);
+            Debug.Log("Item colected: " + item.itemID);
         }
         else
         {
