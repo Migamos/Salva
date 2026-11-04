@@ -5,20 +5,33 @@ public class ClickManager : MonoBehaviour
 {
     public PlayerMovement player;
     public Camera mainCamera;
+    public GameManager gameManager;
 
     private void Awake()
     {
         if (mainCamera == null)
             mainCamera = Camera.main;
+
+        if (gameManager == null)
+            gameManager = GetComponent<GameManager>();
+
+        if (gameManager == null)
+            Debug.LogError("ClickManager requires a GameManager reference.", this);
     }
 
     private void Update()
     {
-        if (UnityEngine.EventSystems.EventSystem.current != null &&
-            UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
-            return;
         if (!Input.GetMouseButtonDown(0))
             return;
+
+        UnityEngine.EventSystems.EventSystem eventSystem =
+            UnityEngine.EventSystems.EventSystem.current;
+        if (eventSystem != null && eventSystem.IsPointerOverGameObject())
+        {
+            if (!gameManager.IsPointerOverInventorySlot())
+                gameManager.DeselectItem();
+            return;
+        }
 
         Vector3 mousePosition = mainCamera.ScreenToWorldPoint(
             Input.mousePosition
@@ -46,6 +59,7 @@ public class ClickManager : MonoBehaviour
         }
 
         // No interactable item was clicked: move to the ground position.
+        gameManager.DeselectItem();
         player.MoveTo(clickPosition);
     }
 
@@ -59,12 +73,18 @@ public class ClickManager : MonoBehaviour
 
     private void TryGettingItem(ItemData item)
     {
-        if (item.requiredItemID == -1 || GameManager.collectedItems.Contains(item))
+        int itemInstanceID = item.GetInstanceID();
+        if (GameManager.collectedItems.Exists(
+                collectedItem => collectedItem.sourceInstanceID == itemInstanceID))
+            return;
+
+        if (item.requiredItemID == -1 || gameManager.selecteditemID == item.requiredItemID)
         {
-            GameManager.collectedItems.Add(item);
+            GameManager.collectedItems.Add(new InventoryItemData(item));
             foreach(GameObject g in item.objectsToRemove)
                 Destroy(g);
-            Debug.Log("Item colected: " + item.itemID);
+            //Debug.Log("Item colected: " + item.itemID);
+            gameManager.UpdateInventoryCanvas();
         }
         else
         {
