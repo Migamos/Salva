@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [System.Serializable]
 public class InventoryItemData
 {
-    public int itemID;
+    public string itemID;
     public Sprite itemSlotSprite;
     public string itemName;
     public int sourceInstanceID;
@@ -28,7 +28,8 @@ public class GameManager : MonoBehaviour
     public Image[] itemSlots, itemImages;
     public Sprite emptyItemSlotSprite;
     public Color selectedItemColor;
-    public int selectedCanvasSlotID = 0, selecteditemID;
+    public int selectedCanvasSlotID = 0;
+    public string selecteditemID = string.Empty;
     public Text itemTag;
     [Min(1)] public int itemTagFontSize = 14;
     private int hoveredInventorySlot = -1;
@@ -130,7 +131,7 @@ public class GameManager : MonoBehaviour
         }
 
         selectedCanvasSlotID = -1;
-        selecteditemID = -1;
+        selecteditemID = string.Empty;
     }
 
     public bool IsPointerOverInventorySlot()

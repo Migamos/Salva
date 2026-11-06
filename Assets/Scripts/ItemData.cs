@@ -4,7 +4,8 @@ public class ItemData : MonoBehaviour
 {
     [Header("Setup")]
     public Vector3 itemPosition;
-    public int itemID, requiredItemID;
+    public string itemID = string.Empty;
+    public string requiredItemID = string.Empty;
     public GameObject[] objectsToRemove;
     public Sprite itemSlotSprite;
     public string itemName;

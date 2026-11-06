@@ -1,17 +1,51 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class OpenCloseToggle : MonoBehaviour
 {
-[SerializeField] private GameObject toggle;
+    [SerializeField] private GameObject toggle;
+    [SerializeField] private Sprite openSprite;
+    [SerializeField] private Sprite closedSprite;
+    [SerializeField] private bool startsOpen;
 
-public void TogglePages()
-{
-    if (toggle == null)
+    private bool isOpen;
+    private SpriteRenderer spriteRenderer;
+    private Image image;
+
+    private void Awake()
     {
-        Debug.LogError("Assign what you want toggled GameObject in the Inspector.", this);
-        return;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        image = GetComponent<Image>();
+
+        isOpen = toggle != null ? toggle.activeSelf : startsOpen;
+        UpdateSprite();
+
+        if (openSprite == null || closedSprite == null)
+            Debug.LogError("Assign both open and closed sprites in the Inspector.", this);
+
+        if (spriteRenderer == null && image == null)
+            Debug.LogError("Add or assign a SpriteRenderer or UI Image for the toggle sprite.", this);
     }
 
-    toggle.SetActive(!toggle.activeSelf);
-}
+    public void ToggleState()
+    {
+        isOpen = !isOpen;
+
+        if (toggle != null)
+        {
+            toggle.SetActive(!toggle.activeSelf);
+        }
+
+        UpdateSprite();
+    }
+
+    private void UpdateSprite()
+    {
+        Sprite sprite = isOpen ? openSprite : closedSprite;
+
+        if (spriteRenderer != null)
+            spriteRenderer.sprite = sprite;
+        if (image != null)
+            image.sprite = sprite;
+    }
 }

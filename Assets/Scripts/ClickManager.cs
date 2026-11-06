@@ -49,6 +49,13 @@ public class ClickManager : MonoBehaviour
 
         if (hit.collider != null)
         {
+            Shake shake = hit.collider.GetComponentInParent<Shake>();
+            if (shake != null)
+            {
+                player.MoveToContact(hit.collider, shake.StartShake);
+                return;
+            }
+
             ItemData item = hit.collider.GetComponentInParent<ItemData>();
 
             if (item != null)
@@ -65,10 +72,28 @@ public class ClickManager : MonoBehaviour
 
     public void GoToItem(ItemData item)
     {
-        player.MoveTo(item.transform.position, () =>
+        Collider2D itemCollider = item.GetComponentInChildren<Collider2D>();
+        if (itemCollider == null)
         {
+            Debug.LogError("The item needs a Collider2D to be picked up on contact.", item);
+            return;
+        }
+
+        Collider2D playerCollider = player.GetComponentInChildren<Collider2D>();
+        if (playerCollider == null)
+        {
+            Debug.LogError("The player needs a Collider2D to pick up items on contact.", player);
+            return;
+        }
+
+        if (Physics2D.Distance(playerCollider, itemCollider).distance <= 0f)
+        {
+            player.MoveTo(player.transform.position);
             TryGettingItem(item);
-        });
+            return;
+        }
+
+        player.MoveToContact(itemCollider, () => TryGettingItem(item));
     }
 
     private void TryGettingItem(ItemData item)
@@ -78,7 +103,12 @@ public class ClickManager : MonoBehaviour
                 collectedItem => collectedItem.sourceInstanceID == itemInstanceID))
             return;
 
-        if (item.requiredItemID == -1 || gameManager.selecteditemID == item.requiredItemID)
+        if (string.IsNullOrWhiteSpace(item.requiredItemID) ||
+            item.requiredItemID == "-1" ||
+            string.Equals(
+                gameManager.selecteditemID,
+                item.requiredItemID,
+                System.StringComparison.OrdinalIgnoreCase))
         {
             GameManager.collectedItems.Add(new InventoryItemData(item));
             foreach(GameObject g in item.objectsToRemove)
@@ -88,7 +118,7 @@ public class ClickManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Required item ID: " + item.requiredItemID);
+            Debug.Log("Required item: " + item.requiredItemID);
         }
     }
 }
