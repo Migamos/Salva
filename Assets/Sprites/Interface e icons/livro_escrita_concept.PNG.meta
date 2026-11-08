@@ -1,0 +1,1703 @@
+fileFormatVersion: 2
+guid: 6a214c720876fce44a0f8cbe9a0d8d42
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8539705688317879041
+    second: livro_escrita_concept_0
+  - first:
+      213: 7154409976695821950
+    second: livro_escrita_concept_1
+  - first:
+      213: 5887480655399283521
+    second: livro_escrita_concept_2
+  - first:
+      213: -4303851574059479917
+    second: livro_escrita_concept_3
+  - first:
+      213: -6239215712636431052
+    second: livro_escrita_concept_4
+  - first:
+      213: -8236254374053473293
+    second: livro_escrita_concept_5
+  - first:
+      213: -6940450591651148397
+    second: livro_escrita_concept_6
+  - first:
+      213: 9189835781065127629
+    second: livro_escrita_concept_7
+  - first:
+      213: -4801961846763175161
+    second: livro_escrita_concept_8
+  - first:
+      213: 4936460795755850686
+    second: livro_escrita_concept_9
+  - first:
+      213: -7940089430740116179
+    second: livro_escrita_concept_10
+  - first:
+      213: -1706842603316551263
+    second: livro_escrita_concept_11
+  - first:
+      213: 8803692395187505715
+    second: livro_escrita_concept_12
+  - first:
+      213: 1890225479091323735
+    second: livro_escrita_concept_13
+  - first:
+      213: 1438404480940380156
+    second: livro_escrita_concept_14
+  - first:
+      213: -7907013389774586814
+    second: livro_escrita_concept_15
+  - first:
+      213: 609503973842684544
+    second: livro_escrita_concept_16
+  - first:
+      213: -6328837494690862902
+    second: livro_escrita_concept_17
+  - first:
+      213: -8030222267145960100
+    second: livro_escrita_concept_18
+  - first:
+      213: -6101000940905757244
+    second: livro_escrita_concept_19
+  - first:
+      213: -3660252041164275038
+    second: livro_escrita_concept_20
+  - first:
+      213: 7075838293716654970
+    second: livro_escrita_concept_21
+  - first:
+      213: 1870736533294852452
+    second: livro_escrita_concept_22
+  - first:
+      213: -1447392015308784283
+    second: livro_escrita_concept_23
+  - first:
+      213: 2511690028315655843
+    second: livro_escrita_concept_24
+  - first:
+      213: 5150861477281957052
+    second: livro_escrita_concept_25
+  - first:
+      213: 4879349344465191688
+    second: livro_escrita_concept_26
+  - first:
+      213: 646503697987835867
+    second: livro_escrita_concept_27
+  - first:
+      213: 7539785781674175414
+    second: livro_escrita_concept_28
+  - first:
+      213: -3095183132483631756
+    second: livro_escrita_concept_29
+  - first:
+      213: 4439044397395802023
+    second: livro_escrita_concept_30
+  - first:
+      213: -3596429119386830481
+    second: livro_escrita_concept_31
+  - first:
+      213: -4357944892263730624
+    second: livro_escrita_concept_32
+  - first:
+      213: 528015776667140647
+    second: livro_escrita_concept_33
+  - first:
+      213: 518188045871083822
+    second: livro_escrita_concept_34
+  - first:
+      213: 1150383105027265401
+    second: livro_escrita_concept_35
+  - first:
+      213: -6428747882473077433
+    second: livro_escrita_concept_36
+  - first:
+      213: -1628901491375819922
+    second: livro_escrita_concept_37
+  - first:
+      213: 1904911592824530031
+    second: livro_escrita_concept_38
+  - first:
+      213: 1369470762853298561
+    second: livro_escrita_concept_39
+  - first:
+      213: 6607927186474680558
+    second: livro_escrita_concept_40
+  - first:
+      213: -600731443235559446
+    second: livro_escrita_concept_41
+  - first:
+      213: -3899269994437260553
+    second: livro_escrita_concept_42
+  - first:
+      213: 2910364717892938124
+    second: livro_escrita_concept_43
+  - first:
+      213: -6061505460879756825
+    second: livro_escrita_concept_44
+  - first:
+      213: 282031475890034157
+    second: livro_escrita_concept_45
+  - first:
+      213: 325761474798332752
+    second: livro_escrita_concept_46
+  - first:
+      213: 174505296085720160
+    second: livro_escrita_concept_47
+  - first:
+      213: -5676071347587195522
+    second: livro_escrita_concept_48
+  - first:
+      213: -8770192801016320006
+    second: livro_escrita_concept_49
+  - first:
+      213: 8864852312548004087
+    second: livro_escrita_concept_50
+  - first:
+      213: -4186381459213533248
+    second: livro_escrita_concept_51
+  - first:
+      213: 8243827075027824611
+    second: livro_escrita_concept_52
+  - first:
+      213: 661070774511543205
+    second: livro_escrita_concept_53
+  - first:
+      213: 9074142134057147061
+    second: livro_escrita_concept_54
+  - first:
+      213: -2097372547725797945
+    second: livro_escrita_concept_55
+  - first:
+      213: 1857665930765895091
+    second: livro_escrita_concept_56
+  - first:
+      213: 3853401802307524632
+    second: livro_escrita_concept_57
+  - first:
+      213: 8542669733428409174
+    second: livro_escrita_concept_58
+  - first:
+      213: -937076426790342240
+    second: livro_escrita_concept_59
+  - first:
+      213: 2474344296938890543
+    second: livro_escrita_concept_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: livro_escrita_concept_0
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 811
+        width: 362
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc1e69fbeedc7980800000000000000
+      internalID: -8539705688317879041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_1
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 881
+        width: 107
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e761776d7f1994360800000000000000
+      internalID: 7154409976695821950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_2
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 925
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14bee0f767884b150800000000000000
+      internalID: 5887480655399283521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_3
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 827
+        width: 145
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ccd22dbc5a544c0800000000000000
+      internalID: -4303851574059479917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_4
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 866
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435154bbd5ad969a0800000000000000
+      internalID: -6239215712636431052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_5
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 717
+        width: 123
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f319cac842f2bd80800000000000000
+      internalID: -8236254374053473293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_6
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 674
+        width: 188
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dcb7f75f09eaf90800000000000000
+      internalID: -6940450591651148397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_7
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 784
+        width: 69
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6bf8af3fad88f70800000000000000
+      internalID: 9189835781065127629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_8
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 796
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703c3ba64210c5db0800000000000000
+      internalID: -4801961846763175161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_9
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 692
+        width: 267
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb6ba270f4d18440800000000000000
+      internalID: 4936460795755850686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_10
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 764
+        width: 88
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2dd6eb2bb22fc190800000000000000
+      internalID: -7940089430740116179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_11
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 745
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a160dd02b31058e0800000000000000
+      internalID: -1706842603316551263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_12
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 717
+        width: 76
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a85f6e69ffc2a70800000000000000
+      internalID: 8803692395187505715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_13
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 656
+        width: 127
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75381a2fe0e6b3a10800000000000000
+      internalID: 1890225479091323735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_14
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 699
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff08c1214d36f310800000000000000
+      internalID: 1438404480940380156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_15
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 637
+        width: 66
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c7a341735a44290800000000000000
+      internalID: -7907013389774586814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_16
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 660
+        width: 331
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a051a82a4657800800000000000000
+      internalID: 609503973842684544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_17
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 609
+        width: 91
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac827c784d37b28a0800000000000000
+      internalID: -6328837494690862902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_18
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 599
+        width: 60
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55455bd46bee8090800000000000000
+      internalID: -8030222267145960100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_19
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 611
+        width: 107
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c50dfef7f3e45ba0800000000000000
+      internalID: -6101000940905757244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_20
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 624
+        width: 74
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a24102592c243dc0800000000000000
+      internalID: -3660252041164275038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_21
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 589
+        width: 126
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b5611507d623260800000000000000
+      internalID: 7075838293716654970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_22
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 621
+        width: 14
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469a26727f036f910800000000000000
+      internalID: 1870736533294852452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_23
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 592
+        width: 55
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d78c471a4d9ebe0800000000000000
+      internalID: -1447392015308784283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_24
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 603
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae35a3f5c05bd220800000000000000
+      internalID: 2511690028315655843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_25
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 604
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb482a029398b7740800000000000000
+      internalID: 5150861477281957052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_26
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 560
+        width: 73
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80302eb706ee6b340800000000000000
+      internalID: 4879349344465191688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_27
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 607
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd79a8020b7d8f800800000000000000
+      internalID: 646503697987835867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_28
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 575
+        width: 21
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbea3f8833b2a860800000000000000
+      internalID: 7539785781674175414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_29
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 558
+        width: 118
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47548890753bb05d0800000000000000
+      internalID: -3095183132483631756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_30
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 565
+        width: 156
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7f6f04c57aa9d30800000000000000
+      internalID: 4439044397395802023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_31
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 521
+        width: 171
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f69b31745cae61ec0800000000000000
+      internalID: -3596429119386830481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_32
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 533
+        width: 146
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04274e9b5387583c0800000000000000
+      internalID: -4357944892263730624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_33
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 550
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7220c042d83e35700800000000000000
+      internalID: 528015776667140647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_34
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 553
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21fff04849f03700800000000000000
+      internalID: 518188045871083822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_35
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 459
+        width: 124
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973d2cac65bf6ff00800000000000000
+      internalID: 1150383105027265401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_36
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 416
+        width: 149
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745c5a2acdf78c6a0800000000000000
+      internalID: -6428747882473077433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_37
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 505
+        width: 89
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63b07059baf469e0800000000000000
+      internalID: -1628901491375819922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_38
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 487
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6464d2400b9f6a10800000000000000
+      internalID: 1904911592824530031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_39
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 449
+        width: 122
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181772e2766510310800000000000000
+      internalID: 1369470762853298561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_40
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 459
+        width: 76
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0487b04c214bb50800000000000000
+      internalID: 6607927186474680558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_41
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 415
+        width: 95
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae769886fe5c9a7f0800000000000000
+      internalID: -600731443235559446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_42
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 316
+        width: 124
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa4a3a699203e9c0800000000000000
+      internalID: -3899269994437260553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_43
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 398
+        width: 129
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89a6d88a41b36820800000000000000
+      internalID: 2910364717892938124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_44
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 441
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1fb2806e431eba0800000000000000
+      internalID: -6061505460879756825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_45
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 331
+        width: 67
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de597ef022af9e300800000000000000
+      internalID: 282031475890034157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_46
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 434
+        width: 128
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bacdad556558400800000000000000
+      internalID: 325761474798332752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_47
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 264
+        width: 131
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c1d9864a7fb6200800000000000000
+      internalID: 174505296085720160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_48
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 337
+        width: 60
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7dda47be2b8a31b0800000000000000
+      internalID: -5676071347587195522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_49
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 349
+        width: 106
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affebbb2d140a4680800000000000000
+      internalID: -8770192801016320006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_50
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 362
+        width: 74
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f059b3d538460b70800000000000000
+      internalID: 8864852312548004087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_51
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 374
+        width: 66
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cfbb454e3cf6e5c0800000000000000
+      internalID: -4186381459213533248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_52
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 359
+        width: 15
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efe7cc0c05f76270800000000000000
+      internalID: 8243827075027824611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_53
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 253
+        width: 111
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3272eed589c2900800000000000000
+      internalID: 661070774511543205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_54
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 341
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba91eda134dded70800000000000000
+      internalID: 9074142134057147061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_55
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 342
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5d52bb7c2a4e2e0800000000000000
+      internalID: -2097372547725797945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_56
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 298
+        width: 74
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b585aa5251c7c910800000000000000
+      internalID: 1857665930765895091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_57
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 327
+        width: 126
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818d363e5880a7530800000000000000
+      internalID: 3853401802307524632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_58
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 344
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6533b7e8cd8ad8670800000000000000
+      internalID: 8542669733428409174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_59
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 313
+        width: 21
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1f4c564f5def2f0800000000000000
+      internalID: -937076426790342240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: livro_escrita_concept_60
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 296
+        width: 117
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f256e074703a65220800000000000000
+      internalID: 2474344296938890543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      livro_escrita_concept_0: -8539705688317879041
+      livro_escrita_concept_1: 7154409976695821950
+      livro_escrita_concept_10: -7940089430740116179
+      livro_escrita_concept_11: -1706842603316551263
+      livro_escrita_concept_12: 8803692395187505715
+      livro_escrita_concept_13: 1890225479091323735
+      livro_escrita_concept_14: 1438404480940380156
+      livro_escrita_concept_15: -7907013389774586814
+      livro_escrita_concept_16: 609503973842684544
+      livro_escrita_concept_17: -6328837494690862902
+      livro_escrita_concept_18: -8030222267145960100
+      livro_escrita_concept_19: -6101000940905757244
+      livro_escrita_concept_2: 5887480655399283521
+      livro_escrita_concept_20: -3660252041164275038
+      livro_escrita_concept_21: 7075838293716654970
+      livro_escrita_concept_22: 1870736533294852452
+      livro_escrita_concept_23: -1447392015308784283
+      livro_escrita_concept_24: 2511690028315655843
+      livro_escrita_concept_25: 5150861477281957052
+      livro_escrita_concept_26: 4879349344465191688
+      livro_escrita_concept_27: 646503697987835867
+      livro_escrita_concept_28: 7539785781674175414
+      livro_escrita_concept_29: -3095183132483631756
+      livro_escrita_concept_3: -4303851574059479917
+      livro_escrita_concept_30: 4439044397395802023
+      livro_escrita_concept_31: -3596429119386830481
+      livro_escrita_concept_32: -4357944892263730624
+      livro_escrita_concept_33: 528015776667140647
+      livro_escrita_concept_34: 518188045871083822
+      livro_escrita_concept_35: 1150383105027265401
+      livro_escrita_concept_36: -6428747882473077433
+      livro_escrita_concept_37: -1628901491375819922
+      livro_escrita_concept_38: 1904911592824530031
+      livro_escrita_concept_39: 1369470762853298561
+      livro_escrita_concept_4: -6239215712636431052
+      livro_escrita_concept_40: 6607927186474680558
+      livro_escrita_concept_41: -600731443235559446
+      livro_escrita_concept_42: -3899269994437260553
+      livro_escrita_concept_43: 2910364717892938124
+      livro_escrita_concept_44: -6061505460879756825
+      livro_escrita_concept_45: 282031475890034157
+      livro_escrita_concept_46: 325761474798332752
+      livro_escrita_concept_47: 174505296085720160
+      livro_escrita_concept_48: -5676071347587195522
+      livro_escrita_concept_49: -8770192801016320006
+      livro_escrita_concept_5: -8236254374053473293
+      livro_escrita_concept_50: 8864852312548004087
+      livro_escrita_concept_51: -4186381459213533248
+      livro_escrita_concept_52: 8243827075027824611
+      livro_escrita_concept_53: 661070774511543205
+      livro_escrita_concept_54: 9074142134057147061
+      livro_escrita_concept_55: -2097372547725797945
+      livro_escrita_concept_56: 1857665930765895091
+      livro_escrita_concept_57: 3853401802307524632
+      livro_escrita_concept_58: 8542669733428409174
+      livro_escrita_concept_59: -937076426790342240
+      livro_escrita_concept_6: -6940450591651148397
+      livro_escrita_concept_60: 2474344296938890543
+      livro_escrita_concept_7: 9189835781065127629
+      livro_escrita_concept_8: -4801961846763175161
+      livro_escrita_concept_9: 4936460795755850686
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
