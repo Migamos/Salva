@@ -1,6 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+[System.Serializable]
+public class InventoryItemData
+{
+    public string itemID;
+    public Sprite itemSlotSprite;
+    public string itemName;
+    public int sourceInstanceID;
+
+    public InventoryItemData(ItemData item)
+    {
+        itemID = item.itemID;
+        itemSlotSprite = item.itemSlotSprite;
+        itemName = item.itemName;
+        sourceInstanceID = item.GetInstanceID();
+    }
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -10,40 +28,269 @@ public class GameManager : MonoBehaviour
     public Image[] itemSlots, itemImages;
     public Sprite emptyItemSlotSprite;
     public Color selectedItemColor;
-    int selectedCanvasSlotID = 0, selecteditemID;
+    public int selectedCanvasSlotID = 0;
+    public string selecteditemID = string.Empty;
+    public Text itemTag;
+    [Min(1)] public int itemTagFontSize = 14;
+    private int hoveredInventorySlot = -1;
 
-    public static List<ItemData> collectedItems = new List<ItemData>();
+    public static List<InventoryItemData> collectedItems = new List<InventoryItemData>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCollectedItems()
+    {
+        collectedItems.Clear();
+    }
+
+    private void Awake()
+    {
+        if (itemTag == null)
+            Debug.LogError("Assign the inventory item name tag Text in the Inspector.", this);
+        else
+        {
+            itemTag.gameObject.SetActive(false);
+            itemTag.raycastTarget = false;
+            itemTag.color = Color.white;
+            itemTag.resizeTextForBestFit = false;
+            itemTag.fontSize = itemTagFontSize;
+        }
+
+        for (int i = 0; i < itemSlots.Length; i++)
+        {
+            if (itemSlots[i] == null)
+            {
+                Debug.LogError($"Inventory slot {i} is not assigned.", this);
+                continue;
+            }
+
+            EventTrigger eventTrigger = itemSlots[i].GetComponent<EventTrigger>();
+            if (eventTrigger == null)
+                eventTrigger = itemSlots[i].gameObject.AddComponent<EventTrigger>();
+
+            eventTrigger.triggers.RemoveAll(entry =>
+                entry.eventID == EventTriggerType.PointerClick ||
+                entry.eventID == EventTriggerType.PointerEnter);
+
+            int slotIndex = i;
+            AddSlotEvent(eventTrigger, EventTriggerType.PointerClick,
+                _ => SelectItem(slotIndex));
+            AddSlotEvent(eventTrigger, EventTriggerType.PointerEnter,
+                _ => ShowItemName(slotIndex));
+            AddSlotEvent(eventTrigger, EventTriggerType.PointerExit,
+                _ => HideItemName());
+        }
+    }
+
+    private void Start()
+    {
+        UpdateInventoryCanvas();
+    }
+
+    private void Update()
+    {
+        if (hoveredInventorySlot >= 0 && itemTag != null && itemTag.gameObject.activeSelf)
+            PositionItemTagAtPointer();
+    }
+
+    private static void AddSlotEvent(
+        EventTrigger eventTrigger,
+        EventTriggerType eventType,
+        System.Action<BaseEventData> callback)
+    {
+        EventTrigger.Entry entry = new EventTrigger.Entry { eventID = eventType };
+        entry.callback.AddListener(data => callback(data));
+        eventTrigger.triggers.Add(entry);
+    }
 
     public void SelectItem(int inventoryCanvasID)
     {
         Debug.Log($"Item slot clicked: {inventoryCanvasID}");
 
-        // change the alpha of previous slot to 0
-        Color c = Color.white;
-        c.a = 0;
-        // doesn't let select empty slots
-        if(inventoryCanvasID >= collectedItems.Count)
+        if (inventoryCanvasID >= collectedItems.Count ||
+            inventoryCanvasID < 0 ||
+            inventoryCanvasID >= itemSlots.Length)
         {
-            // no items selected
-            selecteditemID = -1;
-            selectedCanvasSlotID = 0;
+            DeselectItem();
             return;
         }
-        // change the alpha of the new slot to x
-        
-        itemSlots[selectedCanvasSlotID].color = c;
-        // save changes (changing id of currently used item)
+
+        DeselectItem();
         itemSlots[inventoryCanvasID].color = selectedItemColor;
-        
         selectedCanvasSlotID = inventoryCanvasID;
         selecteditemID = collectedItems[selectedCanvasSlotID].itemID;
-        // if there is no previously selected item
-
     }
 
-        public void ShowItemName(int inventoryCanvasID)
+    public void DeselectItem()
     {
-        Debug.Log($"Pointer entered slot: {inventoryCanvasID}");
+        if (selectedCanvasSlotID >= 0 && selectedCanvasSlotID < itemSlots.Length &&
+            itemSlots[selectedCanvasSlotID] != null)
+        {
+            Color unselectedColor = Color.white;
+            unselectedColor.a = 0;
+            itemSlots[selectedCanvasSlotID].color = unselectedColor;
+        }
+
+        selectedCanvasSlotID = -1;
+        selecteditemID = string.Empty;
     }
 
+    public bool IsPointerOverInventorySlot()
+    {
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem == null)
+            return false;
+
+        PointerEventData pointerData = new PointerEventData(eventSystem)
+        {
+            position = Input.mousePosition
+        };
+        List<RaycastResult> results = new List<RaycastResult>();
+        eventSystem.RaycastAll(pointerData, results);
+
+        foreach (RaycastResult result in results)
+        {
+            Transform hitTransform = result.gameObject.transform;
+            foreach (Image slot in itemSlots)
+            {
+                if (slot != null &&
+                    (hitTransform == slot.transform || hitTransform.IsChildOf(slot.transform)))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void ShowItemName(int inventoryCanvasID)
+    {
+        if (itemTag == null)
+            return;
+
+        if (inventoryCanvasID < 0 || inventoryCanvasID >= collectedItems.Count)
+        {
+            HideItemName();
+            return;
+        }
+
+        InventoryItemData item = collectedItems[inventoryCanvasID];
+        if (string.IsNullOrWhiteSpace(item.itemName))
+        {
+            HideItemName();
+            Debug.LogWarning($"Inventory item in slot {inventoryCanvasID} has no name.", this);
+            return;
+        }
+
+        hoveredInventorySlot = inventoryCanvasID;
+        if (itemTag.canvas == null)
+        {
+            Debug.LogError("The item name tag must be inside a Canvas.", itemTag);
+            return;
+        }
+
+        itemTag.text = item.itemName;
+        itemTag.resizeTextForBestFit = false;
+        itemTag.fontSize = itemTagFontSize;
+        itemTag.horizontalOverflow = HorizontalWrapMode.Wrap;
+        itemTag.verticalOverflow = VerticalWrapMode.Truncate;
+
+        RectTransform tagRect = itemTag.rectTransform;
+        tagRect.sizeDelta = new Vector2(160f, 42f);
+        tagRect.localScale = Vector3.one;
+        if (itemTag.canvas.renderMode == RenderMode.WorldSpace)
+        {
+            Camera worldCamera = itemTag.canvas.worldCamera != null
+                ? itemTag.canvas.worldCamera
+                : Camera.main;
+            if (worldCamera != null)
+            {
+                float worldUnitsPerPixel = worldCamera.orthographic
+                    ? worldCamera.orthographicSize * 2f / worldCamera.pixelHeight
+                    : 2f * Vector3.Distance(worldCamera.transform.position, tagRect.position) *
+                      Mathf.Tan(worldCamera.fieldOfView * 0.5f * Mathf.Deg2Rad) /
+                      worldCamera.pixelHeight;
+                float parentScale = Mathf.Max(0.0001f, tagRect.parent.lossyScale.y);
+                tagRect.localScale = Vector3.one *
+                    (worldUnitsPerPixel / parentScale);
+            }
+        }
+
+        itemTag.transform.SetAsLastSibling();
+        itemTag.gameObject.SetActive(true);
+        PositionItemTagAtPointer();
+    }
+
+    private void PositionItemTagAtPointer()
+    {
+        Canvas tagCanvas = itemTag.canvas;
+        RectTransform tagRect = itemTag.rectTransform;
+        RectTransform tagParent = tagRect.parent as RectTransform;
+        if (tagCanvas == null || tagParent == null)
+        {
+            Debug.LogError("The item name tag must be inside a Canvas.", itemTag);
+            return;
+        }
+
+        Camera uiCamera = tagCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : tagCanvas.worldCamera != null ? tagCanvas.worldCamera : Camera.main;
+        if (tagCanvas.renderMode != RenderMode.ScreenSpaceOverlay && uiCamera == null)
+        {
+            Debug.LogError("The World Space item name tag Canvas needs a camera.", tagCanvas);
+            return;
+        }
+        Rect viewport = uiCamera != null
+            ? uiCamera.pixelRect
+            : new Rect(0f, 0f, Screen.width, Screen.height);
+        float tagWidth = tagRect.rect.width * tagRect.lossyScale.x /
+            (uiCamera != null && uiCamera.orthographic
+                ? uiCamera.orthographicSize * 2f / uiCamera.pixelHeight
+                : 1f);
+        float tagHeight = tagRect.rect.height * tagRect.lossyScale.y /
+            (uiCamera != null && uiCamera.orthographic
+                ? uiCamera.orthographicSize * 2f / uiCamera.pixelHeight
+                : 1f);
+        Vector2 screenPosition = (Vector2)Input.mousePosition + new Vector2(16f, 20f);
+        screenPosition.x = Mathf.Clamp(screenPosition.x,
+            viewport.xMin + tagWidth * 0.5f, viewport.xMax - tagWidth * 0.5f);
+        screenPosition.y = Mathf.Clamp(screenPosition.y,
+            viewport.yMin + tagHeight * 0.5f, viewport.yMax - tagHeight * 0.5f);
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                tagParent, screenPosition, uiCamera, out Vector2 localPosition))
+        {
+            Vector2 anchorReference = tagParent.rect.min +
+                Vector2.Scale(tagParent.rect.size, (tagRect.anchorMin + tagRect.anchorMax) * 0.5f);
+            tagRect.anchoredPosition = localPosition - anchorReference;
+        }
+    }
+
+    public void HideItemName()
+    {
+        hoveredInventorySlot = -1;
+        if (itemTag != null)
+            itemTag.gameObject.SetActive(false);
+    }
+
+    public void UpdateInventoryCanvas()
+    {
+        int slotCount = Mathf.Min(itemSlots.Length, itemImages.Length);
+        for (int i = 0; i < slotCount; i++)
+        {
+            bool hasItem = i < collectedItems.Count;
+            Image itemImage = itemImages[i];
+            itemImage.enabled = hasItem;
+
+            if (hasItem)
+            {
+                itemImage.sprite = collectedItems[i].itemSlotSprite;
+                itemImage.color = Color.white;
+            }
+            else
+            {
+                itemImage.sprite = null;
+            }
+        }
+
+        if (selectedCanvasSlotID >= collectedItems.Count)
+            DeselectItem();
+    }
 }
