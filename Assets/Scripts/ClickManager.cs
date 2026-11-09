@@ -42,22 +42,20 @@ public class ClickManager : MonoBehaviour
             mousePosition.y
         );
 
-        RaycastHit2D hit = Physics2D.Raycast(
-            clickPosition,
-            Vector2.zero
-        );
-
-        if (hit.collider != null)
+        Collider2D[] hitColliders = Physics2D.OverlapPointAll(clickPosition);
+        foreach (Collider2D hitCollider in hitColliders)
         {
-            Shake shake = hit.collider.GetComponentInParent<Shake>();
+            Shake shake = hitCollider.GetComponentInParent<Shake>();
             if (shake != null)
             {
-                player.MoveToContact(hit.collider, shake.StartShake);
+                player.MoveToContact(hitCollider, shake.StartShake);
                 return;
             }
+        }
 
-            ItemData item = hit.collider.GetComponentInParent<ItemData>();
-
+        foreach (Collider2D hitCollider in hitColliders)
+        {
+            ItemData item = hitCollider.GetComponentInParent<ItemData>();
             if (item != null)
             {
                 GoToItem(item);
@@ -79,7 +77,7 @@ public class ClickManager : MonoBehaviour
             return;
         }
 
-        Collider2D playerCollider = player.GetComponentInChildren<Collider2D>();
+        Collider2D playerCollider = player.InteractionCollider;
         if (playerCollider == null)
         {
             Debug.LogError("The player needs a Collider2D to pick up items on contact.", player);
@@ -88,7 +86,7 @@ public class ClickManager : MonoBehaviour
 
         if (Physics2D.Distance(playerCollider, itemCollider).distance <= 0f)
         {
-            player.MoveTo(player.transform.position);
+            player.Stop();
             TryGettingItem(item);
             return;
         }
@@ -106,7 +104,7 @@ public class ClickManager : MonoBehaviour
         if (string.IsNullOrWhiteSpace(item.requiredItemID) ||
             item.requiredItemID == "-1" ||
             string.Equals(
-                gameManager.selecteditemID,
+                gameManager.selectedItemID,
                 item.requiredItemID,
                 System.StringComparison.OrdinalIgnoreCase))
         {
