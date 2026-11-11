@@ -4,6 +4,16 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 [System.Serializable]
+public class InventoryCombinationRecipe
+{
+    public string firstItemID;
+    public string secondItemID;
+    public string resultItemID;
+    public string resultItemName;
+    public Sprite resultItemSprite;
+}
+
+[System.Serializable]
 public class InventoryItemData
 {
     public string itemID;
@@ -18,6 +28,13 @@ public class InventoryItemData
         itemName = item.itemName;
         sourceInstanceID = item.GetInstanceID();
     }
+
+    public InventoryItemData(InventoryCombinationRecipe recipe)
+    {
+        itemID = recipe.resultItemID;
+        itemSlotSprite = recipe.resultItemSprite;
+        itemName = recipe.resultItemName;
+    }
 }
 
 public class GameManager : MonoBehaviour
@@ -28,8 +45,11 @@ public class GameManager : MonoBehaviour
     public Image[] itemSlots, itemImages;
     public Sprite emptyItemSlotSprite;
     public Color selectedItemColor;
+    [Header("Item Combinations")]
+    public List<InventoryCombinationRecipe> combinationRecipes =
+        new List<InventoryCombinationRecipe>();
     public int selectedCanvasSlotID = 0;
-    public string selecteditemID = string.Empty;
+    public string selectedItemID = string.Empty;
     public Text itemTag;
     [Min(1)] public int itemTagFontSize = 14;
     private int hoveredInventorySlot = -1;
@@ -79,6 +99,8 @@ public class GameManager : MonoBehaviour
             AddSlotEvent(eventTrigger, EventTriggerType.PointerExit,
                 _ => HideItemName());
         }
+
+        DeselectItem();
     }
 
     private void Start()
@@ -114,10 +136,82 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (selectedCanvasSlotID >= 0)
+        {
+            if (selectedCanvasSlotID == inventoryCanvasID)
+            {
+                DeselectItem();
+                return;
+            }
+
+            if (TryCombineItems(selectedCanvasSlotID, inventoryCanvasID))
+                return;
+        }
+
+        SetSelectedItem(inventoryCanvasID);
+    }
+
+    private void SetSelectedItem(int inventoryCanvasID)
+    {
         DeselectItem();
         itemSlots[inventoryCanvasID].color = selectedItemColor;
         selectedCanvasSlotID = inventoryCanvasID;
-        selecteditemID = collectedItems[selectedCanvasSlotID].itemID;
+        selectedItemID = collectedItems[selectedCanvasSlotID].itemID;
+    }
+
+    private bool TryCombineItems(int firstSlot, int secondSlot)
+    {
+        InventoryItemData firstItem = collectedItems[firstSlot];
+        InventoryItemData secondItem = collectedItems[secondSlot];
+        foreach (InventoryCombinationRecipe recipe in combinationRecipes)
+        {
+            if (recipe == null ||
+                string.IsNullOrWhiteSpace(recipe.firstItemID) ||
+                string.IsNullOrWhiteSpace(recipe.secondItemID) ||
+                !((MatchesItemIDs(firstItem.itemID, recipe.firstItemID) &&
+                   MatchesItemIDs(secondItem.itemID, recipe.secondItemID)) ||
+                  (MatchesItemIDs(firstItem.itemID, recipe.secondItemID) &&
+                   MatchesItemIDs(secondItem.itemID, recipe.firstItemID))))
+                continue;
+
+            if (string.IsNullOrWhiteSpace(recipe.resultItemID) ||
+                string.IsNullOrWhiteSpace(recipe.resultItemName) ||
+                recipe.resultItemSprite == null)
+            {
+                Debug.LogError(
+                    $"Combination recipe for '{firstItem.itemID}' and '{secondItem.itemID}' " +
+                    "needs a result item ID, name, and sprite.",
+                    this);
+                return false;
+            }
+
+            int firstEmptySlot = collectedItems.Count - 2;
+            int slotCapacity = Mathf.Min(itemSlots.Length, itemImages.Length);
+            if (firstEmptySlot >= slotCapacity)
+            {
+                Debug.LogError("The inventory has no empty slot for the combined item.", this);
+                return false;
+            }
+
+            DeselectItem();
+            int higherSlot = Mathf.Max(firstSlot, secondSlot);
+            int lowerSlot = Mathf.Min(firstSlot, secondSlot);
+            collectedItems.RemoveAt(higherSlot);
+            collectedItems.RemoveAt(lowerSlot);
+            collectedItems.Add(new InventoryItemData(recipe));
+            UpdateInventoryCanvas();
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool MatchesItemIDs(string itemID, string recipeItemID)
+    {
+        return string.Equals(
+            itemID,
+            recipeItemID,
+            System.StringComparison.OrdinalIgnoreCase);
     }
 
     public void DeselectItem()
@@ -131,7 +225,7 @@ public class GameManager : MonoBehaviour
         }
 
         selectedCanvasSlotID = -1;
-        selecteditemID = string.Empty;
+        selectedItemID = string.Empty;
     }
 
     public bool IsPointerOverInventorySlot()

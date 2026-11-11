@@ -13,6 +13,7 @@ public class Shake : MonoBehaviour
     [SerializeField] private GameObject itemToDrop;
     [SerializeField] private Transform dropPoint;
     [SerializeField] private bool dropOnlyOnce = true;
+    [SerializeField] private GameObject replacementObject;
 
     private bool isShaking = false;
     private bool itemDropped = false;
@@ -85,6 +86,12 @@ public class Shake : MonoBehaviour
                 itemToDrop, spawnPoint.position, spawnPoint.rotation);
             droppedItem.SetActive(true);
             itemDropped = true;
+        }
+
+        if (replacementObject != null && replacementObject != gameObject)
+        {
+            replacementObject.SetActive(true);
+            gameObject.SetActive(false);
         }
     }
 }

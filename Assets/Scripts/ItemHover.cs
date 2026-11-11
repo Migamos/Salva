@@ -17,7 +17,7 @@ public class ItemHover : MonoBehaviour
         outline = new GameObject("Outline");
         outline.transform.SetParent(transform);
         outline.transform.localPosition = Vector3.zero;
-        outline.transform.localScale = Vector3.one * 1.1f;
+        outline.transform.localScale = Vector3.one * 1.05f;
 
         SpriteRenderer outlineRenderer = outline.AddComponent<SpriteRenderer>();
 
