@@ -31,9 +31,19 @@ public class ItemHover : MonoBehaviour
 
     private void OnMouseEnter()
     {
+        if (GameOverController.IsGameOver || OpenCloseToggle.IsWorldInteractionBlocked)
+            return;
+
         Debug.Log("Outline!");
         if (outline != null)
             outline.SetActive(true);
+    }
+
+    private void Update()
+    {
+        if ((GameOverController.IsGameOver || OpenCloseToggle.IsWorldInteractionBlocked) &&
+            outline != null && outline.activeSelf)
+            outline.SetActive(false);
     }
 
     private void OnMouseExit()

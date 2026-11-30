@@ -55,11 +55,24 @@ public class GameManager : MonoBehaviour
     private int hoveredInventorySlot = -1;
 
     public static List<InventoryItemData> collectedItems = new List<InventoryItemData>();
+    public static bool GuardReceivedItem { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCollectedItems()
     {
         collectedItems.Clear();
+        GuardReceivedItem = false;
+    }
+
+    public static void MarkGuardReceivedItem()
+    {
+        GuardReceivedItem = true;
+    }
+
+    public static void ResetGameProgress()
+    {
+        collectedItems.Clear();
+        GuardReceivedItem = false;
     }
 
     private void Awake()
@@ -110,6 +123,12 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (GameOverController.IsGameOver || OpenCloseToggle.IsWorldInteractionBlocked)
+        {
+            HideItemName();
+            return;
+        }
+
         if (hoveredInventorySlot >= 0 && itemTag != null && itemTag.gameObject.activeSelf)
             PositionItemTagAtPointer();
     }
@@ -126,6 +145,9 @@ public class GameManager : MonoBehaviour
 
     public void SelectItem(int inventoryCanvasID)
     {
+        if (GameOverController.IsGameOver || OpenCloseToggle.IsWorldInteractionBlocked)
+            return;
+
         Debug.Log($"Item slot clicked: {inventoryCanvasID}");
 
         if (inventoryCanvasID >= collectedItems.Count ||
@@ -228,6 +250,19 @@ public class GameManager : MonoBehaviour
         selectedItemID = string.Empty;
     }
 
+    public bool ConsumeSelectedItem(string expectedItemID)
+    {
+        if (selectedCanvasSlotID < 0 ||
+            selectedCanvasSlotID >= collectedItems.Count ||
+            !MatchesItemIDs(collectedItems[selectedCanvasSlotID].itemID, expectedItemID))
+            return false;
+
+        collectedItems.RemoveAt(selectedCanvasSlotID);
+        DeselectItem();
+        UpdateInventoryCanvas();
+        return true;
+    }
+
     public bool IsPointerOverInventorySlot()
     {
         EventSystem eventSystem = EventSystem.current;
@@ -257,6 +292,9 @@ public class GameManager : MonoBehaviour
 
     public void ShowItemName(int inventoryCanvasID)
     {
+        if (GameOverController.IsGameOver || OpenCloseToggle.IsWorldInteractionBlocked)
+            return;
+
         if (itemTag == null)
             return;
 

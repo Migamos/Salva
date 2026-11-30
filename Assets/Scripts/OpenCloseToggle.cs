@@ -3,14 +3,28 @@ using UnityEngine.UI;
 
 public class OpenCloseToggle : MonoBehaviour
 {
+    private static OpenCloseToggle worldInteractionBlocker;
+
     [SerializeField] private GameObject toggle;
     [SerializeField] private Sprite openSprite;
     [SerializeField] private Sprite closedSprite;
     [SerializeField] private bool startsOpen;
+    [SerializeField] private bool blockWorldInteractionWhenOpen;
 
     private bool isOpen;
     private SpriteRenderer spriteRenderer;
     private Image image;
+
+    public static bool IsWorldInteractionBlocked =>
+        worldInteractionBlocker != null &&
+        worldInteractionBlocker.toggle != null &&
+        worldInteractionBlocker.toggle.activeInHierarchy;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetWorldInteractionBlocker()
+    {
+        worldInteractionBlocker = null;
+    }
 
     private void Awake()
     {
@@ -18,6 +32,9 @@ public class OpenCloseToggle : MonoBehaviour
         image = GetComponent<Image>();
 
         isOpen = toggle != null ? toggle.activeSelf : startsOpen;
+        if (blockWorldInteractionWhenOpen)
+            worldInteractionBlocker = this;
+
         UpdateSprite();
 
         if (openSprite == null || closedSprite == null)
@@ -29,14 +46,24 @@ public class OpenCloseToggle : MonoBehaviour
 
     public void ToggleState()
     {
+        if (IsWorldInteractionBlocked && worldInteractionBlocker != this)
+            return;
+
         isOpen = !isOpen;
 
         if (toggle != null)
         {
             toggle.SetActive(!toggle.activeSelf);
+            isOpen = toggle.activeSelf;
         }
 
         UpdateSprite();
+    }
+
+    private void OnDestroy()
+    {
+        if (worldInteractionBlocker == this)
+            worldInteractionBlocker = null;
     }
 
     private void UpdateSprite()

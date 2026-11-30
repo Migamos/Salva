@@ -21,17 +21,25 @@ public class ClickManager : MonoBehaviour
 
     private void Update()
     {
+        if (OpenCloseToggle.IsWorldInteractionBlocked)
+        {
+            if (player != null)
+                player.Stop();
+            return;
+        }
+
+        if (GameOverController.IsGameOver)
+            return;
+
         if (!Input.GetMouseButtonDown(0))
             return;
 
         UnityEngine.EventSystems.EventSystem eventSystem =
             UnityEngine.EventSystems.EventSystem.current;
-        if (eventSystem != null && eventSystem.IsPointerOverGameObject())
-        {
-            if (!gameManager.IsPointerOverInventorySlot())
-                gameManager.DeselectItem();
+        bool pointerOverUI =
+            eventSystem != null && eventSystem.IsPointerOverGameObject();
+        if (gameManager.IsPointerOverInventorySlot())
             return;
-        }
 
         Vector3 mousePosition = mainCamera.ScreenToWorldPoint(
             Input.mousePosition
@@ -43,6 +51,76 @@ public class ClickManager : MonoBehaviour
         );
 
         Collider2D[] hitColliders = Physics2D.OverlapPointAll(clickPosition);
+        foreach (Collider2D hitCollider in hitColliders)
+        {
+            ItemUseTarget itemUseTarget = hitCollider.GetComponentInParent<ItemUseTarget>();
+            if (itemUseTarget == null)
+                continue;
+
+            if (string.IsNullOrWhiteSpace(gameManager.selectedItemID))
+            {
+                Debug.Log($"Clicked '{itemUseTarget.name}' without an inventory item selected.", itemUseTarget);
+                continue;
+            }
+
+            Debug.Log(
+                $"Trying '{gameManager.selectedItemID}' on '{itemUseTarget.name}' " +
+                $"(requires '{itemUseTarget.RequiredItemID}').",
+                itemUseTarget);
+
+            if (itemUseTarget.HasBeenUsed)
+            {
+                Debug.LogWarning($"'{itemUseTarget.name}' has already been used.", itemUseTarget);
+                return;
+            }
+
+            if (!string.Equals(
+                    gameManager.selectedItemID,
+                    itemUseTarget.RequiredItemID,
+                    System.StringComparison.OrdinalIgnoreCase))
+            {
+                Debug.LogWarning(
+                    $"'{itemUseTarget.name}' requires '{itemUseTarget.RequiredItemID}', " +
+                    $"but '{gameManager.selectedItemID}' is selected.",
+                    itemUseTarget);
+                return;
+            }
+
+            string usedItemID = gameManager.selectedItemID;
+            player.MoveToContact(hitCollider, () =>
+            {
+                if (!string.Equals(
+                        gameManager.selectedItemID,
+                        usedItemID,
+                        System.StringComparison.OrdinalIgnoreCase) ||
+                    itemUseTarget.HasBeenUsed)
+                {
+                    Debug.LogWarning("The selected item changed before reaching the target.", this);
+                    return;
+                }
+
+                Debug.Log($"Reached '{itemUseTarget.name}'; applying '{usedItemID}'.", itemUseTarget);
+                itemUseTarget.React();
+                if (itemUseTarget.ConsumeItem)
+                    gameManager.ConsumeSelectedItem(usedItemID);
+            });
+            return;
+        }
+
+        if (pointerOverUI)
+        {
+            if (!string.IsNullOrWhiteSpace(gameManager.selectedItemID))
+                Debug.LogWarning(
+                    $"The click was over UI and no item-use target collider was hit at {clickPosition}.",
+                    this);
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(gameManager.selectedItemID))
+            Debug.LogWarning(
+                $"No item-use target collider was hit at {clickPosition}.",
+                this);
+
         foreach (Collider2D hitCollider in hitColliders)
         {
             Shake shake = hitCollider.GetComponentInParent<Shake>();

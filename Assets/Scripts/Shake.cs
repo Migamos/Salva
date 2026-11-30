@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Events;
 
 public class Shake : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class Shake : MonoBehaviour
     [SerializeField] private Transform dropPoint;
     [SerializeField] private bool dropOnlyOnce = true;
     [SerializeField] private GameObject replacementObject;
+    [SerializeField] private UnityEvent onDropCompleted = new UnityEvent();
+    [SerializeField] private bool requireGuardItemBeforeShake;
+    [SerializeField] private GuardMovement guardMovement;
 
     private bool isShaking = false;
     private bool itemDropped = false;
@@ -24,31 +28,17 @@ public class Shake : MonoBehaviour
             itemToDrop.SetActive(false);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        StartWhenPlayerTouches(other);
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        StartWhenPlayerTouches(collision.collider);
-    }
-
-    private void StartWhenPlayerTouches(Collider2D other)
-    {
-        if (other.GetComponentInParent<PlayerMovement>() != null)
-            StartShake();
-    }
-
     public void StartShake()
     {
         if (!isShaking)
         {
-            StartCoroutine(Shaking());
+            bool showGameOverAfterArrival =
+                requireGuardItemBeforeShake && !GameManager.GuardReceivedItem;
+            StartCoroutine(Shaking(showGameOverAfterArrival));
         }
     }
 
-    IEnumerator Shaking()
+    IEnumerator Shaking(bool showGameOverAfterArrival)
     {
         isShaking = true;
 
@@ -79,6 +69,7 @@ public class Shake : MonoBehaviour
         transform.position = startPosition;
         isShaking = false;
 
+        bool didDropItem = false;
         if (itemToDrop != null && (!dropOnlyOnce || !itemDropped))
         {
             Transform spawnPoint = dropPoint != null ? dropPoint : transform;
@@ -86,11 +77,28 @@ public class Shake : MonoBehaviour
                 itemToDrop, spawnPoint.position, spawnPoint.rotation);
             droppedItem.SetActive(true);
             itemDropped = true;
+            didDropItem = true;
         }
 
-        if (replacementObject != null && replacementObject != gameObject)
-        {
+        bool replacedObject = replacementObject != null && replacementObject != gameObject;
+        if (replacedObject)
             replacementObject.SetActive(true);
+
+        if (didDropItem || replacedObject)
+        {
+            onDropCompleted?.Invoke();
+
+            if (showGameOverAfterArrival)
+            {
+                if (guardMovement == null)
+                    Debug.LogError("A GuardMovement is required for the chandelier game-over sequence.", this);
+                else
+                    guardMovement.ShowGameOverOneSecondAfterArrival();
+            }
+        }
+
+        if (replacedObject)
+        {
             gameObject.SetActive(false);
         }
     }

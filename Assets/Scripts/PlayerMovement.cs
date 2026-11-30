@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private PolygonCollider2D walkableArea;
     [SerializeField] private Collider2D movementCollider;
     [SerializeField] private Collider2D interactionCollider;
+    [SerializeField] private SpriteRenderer playerSpriteRenderer;
 
     private Vector3 targetPosition;
     private Action onArrival;
@@ -21,6 +22,22 @@ public class PlayerMovement : MonoBehaviour
     {
         if (interactionCollider == null)
             interactionCollider = GetComponent<Collider2D>();
+
+        if (playerSpriteRenderer == null)
+        {
+            SpriteRenderer[] spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+            foreach (SpriteRenderer candidate in spriteRenderers)
+            {
+                if (candidate.enabled)
+                {
+                    playerSpriteRenderer = candidate;
+                    break;
+                }
+            }
+        }
+
+        if (playerSpriteRenderer == null)
+            Debug.LogError("Assign an enabled player SpriteRenderer to face movement direction.", this);
 
         if (walkableArea != null && movementCollider == null)
             Debug.LogError("Assign a movement Collider2D for the walkable-area check.", this);
@@ -61,6 +78,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        UpdateFacingDirection(nextPosition.x - currentPosition.x);
         transform.position = nextPosition;
 
         if (Vector3.Distance(transform.position, targetPosition) < 0.01f)
@@ -78,6 +96,12 @@ public class PlayerMovement : MonoBehaviour
             return destination;
 
         return GetFurthestWalkablePosition(transform.position, destination);
+    }
+
+    private void UpdateFacingDirection(float horizontalMovement)
+    {
+        if (playerSpriteRenderer != null && Mathf.Abs(horizontalMovement) > 0.0001f)
+            playerSpriteRenderer.flipX = horizontalMovement < 0f;
     }
 
     private Vector3 GetFurthestWalkablePosition(Vector3 start, Vector3 end)
@@ -171,9 +195,36 @@ public class PlayerMovement : MonoBehaviour
         Vector3 contactPosition =
             transform.position + (Vector3)(contactCenter - playerCenter);
         targetPosition = ConstrainTargetToWalkableArea(contactPosition);
-        onArrival = (targetPosition - contactPosition).sqrMagnitude <= 0.0001f
-            ? contactAction
-            : null;
+        if (contactAction == null)
+        {
+            onArrival = null;
+        }
+        else
+        {
+            onArrival = () =>
+            {
+                if (targetCollider == null || !targetCollider.enabled)
+                {
+                    Debug.LogWarning("The target collider was disabled before contact.", this);
+                    return;
+                }
+
+                float actualDistance =
+                    Physics2D.Distance(interactionCollider, targetCollider).distance;
+                if (actualDistance > 0f)
+                {
+                    Debug.LogWarning(
+                        $"Could not reach '{targetCollider.name}'; walkable-area distance is " +
+                        $"{actualDistance:F2}.",
+                        this);
+                    return;
+                }
+
+                Debug.Log($"Reached contact with '{targetCollider.name}'.", this);
+                contactAction();
+            };
+        }
+
         isMoving = true;
     }
 
