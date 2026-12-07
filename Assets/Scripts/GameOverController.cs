@@ -59,6 +59,7 @@ public class GameOverController : MonoBehaviour
     {
         Time.timeScale = 1f;
         GameManager.ResetGameProgress();
+        RoomStateStore.Clear();
         IsGameOver = false;
         instance = null;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

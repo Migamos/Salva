@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class OpenCloseToggle : MonoBehaviour
+public class OpenCloseToggle : MonoBehaviour, IRoomStateParticipant
 {
     private static OpenCloseToggle worldInteractionBlocker;
 
@@ -19,6 +21,29 @@ public class OpenCloseToggle : MonoBehaviour
         worldInteractionBlocker != null &&
         worldInteractionBlocker.toggle != null &&
         worldInteractionBlocker.toggle.activeInHierarchy;
+
+    public static bool IsPointerOverToggleButton()
+    {
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem == null)
+            return false;
+
+        var pointerData = new PointerEventData(eventSystem)
+        {
+            position = Input.mousePosition
+        };
+        var raycastResults = new List<RaycastResult>();
+        eventSystem.RaycastAll(pointerData, raycastResults);
+
+        foreach (RaycastResult result in raycastResults)
+        {
+            OpenCloseToggle toggle = result.gameObject.GetComponentInParent<OpenCloseToggle>();
+            if (toggle != null)
+                return true;
+        }
+
+        return false;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetWorldInteractionBlocker()
@@ -57,6 +82,22 @@ public class OpenCloseToggle : MonoBehaviour
             isOpen = toggle.activeSelf;
         }
 
+        UpdateSprite();
+    }
+
+    public object CaptureRoomState()
+    {
+        return isOpen;
+    }
+
+    public void RestoreRoomState(object state)
+    {
+        if (!(state is bool savedState))
+            return;
+
+        isOpen = savedState;
+        if (toggle != null)
+            toggle.SetActive(isOpen);
         UpdateSprite();
     }
 

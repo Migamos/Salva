@@ -15,8 +15,20 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 targetPosition;
     private Action onArrival;
     private bool isMoving;
+    private bool ignoreWalkableAreaForCurrentMove;
 
     public Collider2D InteractionCollider => interactionCollider;
+    public Vector3 MovementColliderPosition =>
+        movementCollider != null ? movementCollider.bounds.center : transform.position;
+
+    public bool IsWalkableMovementPosition(Vector3 position)
+    {
+        if (walkableArea == null || movementCollider == null)
+            return true;
+
+        Vector3 movementColliderOffset = movementCollider.bounds.center - transform.position;
+        return IsInsideWalkableArea(position - movementColliderOffset);
+    }
 
     private void Awake()
     {
@@ -57,12 +69,13 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed * Time.deltaTime
         );
 
-        if (walkableArea != null)
+        if (!ignoreWalkableAreaForCurrentMove && walkableArea != null)
         {
             if (movementCollider == null)
             {
                 isMoving = false;
                 onArrival = null;
+                ignoreWalkableAreaForCurrentMove = false;
                 return;
             }
 
@@ -73,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
                 {
                     isMoving = false;
                     onArrival = null;
+                    ignoreWalkableAreaForCurrentMove = false;
                     return;
                 }
             }
@@ -104,6 +118,12 @@ public class PlayerMovement : MonoBehaviour
             playerSpriteRenderer.flipX = horizontalMovement < 0f;
     }
 
+    public void FaceRight()
+    {
+        if (playerSpriteRenderer != null)
+            playerSpriteRenderer.flipX = false;
+    }
+
     private Vector3 GetFurthestWalkablePosition(Vector3 start, Vector3 end)
     {
         float validFraction = 0f;
@@ -123,6 +143,32 @@ public class PlayerMovement : MonoBehaviour
 
     public void MoveTo(Vector3 position, Action arrivalAction = null)
     {
+        SetMovementTarget(position, arrivalAction, false);
+    }
+
+    public void MoveToLadderPoint(Vector3 position, Action arrivalAction = null)
+    {
+        SetMovementTarget(position, arrivalAction, true);
+    }
+
+    public void TeleportTo(Vector3 position)
+    {
+        Vector3 movementColliderOffset = movementCollider != null
+            ? movementCollider.bounds.center - transform.position
+            : Vector3.zero;
+        Stop();
+        transform.position = new Vector3(
+            position.x - movementColliderOffset.x,
+            position.y - movementColliderOffset.y,
+            transform.position.z);
+        targetPosition = transform.position;
+    }
+
+    private void SetMovementTarget(
+        Vector3 position,
+        Action arrivalAction,
+        bool ignoreWalkableArea)
+    {
         Vector3 movementColliderOffset = movementCollider != null
             ? movementCollider.bounds.center - transform.position
             : Vector3.zero;
@@ -133,9 +179,11 @@ public class PlayerMovement : MonoBehaviour
             playerTargetPosition.y,
             transform.position.z
         );
-        targetPosition = ConstrainTargetToWalkableArea(targetPosition);
+        if (!ignoreWalkableArea)
+            targetPosition = ConstrainTargetToWalkableArea(targetPosition);
 
         onArrival = arrivalAction;
+        ignoreWalkableAreaForCurrentMove = ignoreWalkableArea;
         isMoving = true;
     }
 
@@ -144,6 +192,7 @@ public class PlayerMovement : MonoBehaviour
         targetPosition = transform.position;
         onArrival = null;
         isMoving = false;
+        ignoreWalkableAreaForCurrentMove = false;
     }
 
     private bool IsInsideWalkableArea(Vector3 playerPosition)
@@ -231,6 +280,7 @@ public class PlayerMovement : MonoBehaviour
     private void CompleteMove()
     {
         isMoving = false;
+        ignoreWalkableAreaForCurrentMove = false;
 
         Action callback = onArrival;
         onArrival = null;

@@ -56,12 +56,14 @@ public class GameManager : MonoBehaviour
 
     public static List<InventoryItemData> collectedItems = new List<InventoryItemData>();
     public static bool GuardReceivedItem { get; private set; }
+    public static bool GuardReachedChandelier { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCollectedItems()
     {
         collectedItems.Clear();
         GuardReceivedItem = false;
+        GuardReachedChandelier = false;
     }
 
     public static void MarkGuardReceivedItem()
@@ -69,10 +71,17 @@ public class GameManager : MonoBehaviour
         GuardReceivedItem = true;
     }
 
+    public static void MarkGuardReachedChandelier()
+    {
+        if (GuardReceivedItem)
+            GuardReachedChandelier = true;
+    }
+
     public static void ResetGameProgress()
     {
         collectedItems.Clear();
         GuardReceivedItem = false;
+        GuardReachedChandelier = false;
     }
 
     private void Awake()
@@ -322,11 +331,44 @@ public class GameManager : MonoBehaviour
         itemTag.text = item.itemName;
         itemTag.resizeTextForBestFit = false;
         itemTag.fontSize = itemTagFontSize;
-        itemTag.horizontalOverflow = HorizontalWrapMode.Wrap;
-        itemTag.verticalOverflow = VerticalWrapMode.Truncate;
+        itemTag.horizontalOverflow = HorizontalWrapMode.Overflow;
+        itemTag.verticalOverflow = VerticalWrapMode.Overflow;
 
         RectTransform tagRect = itemTag.rectTransform;
-        tagRect.sizeDelta = new Vector2(160f, 42f);
+        RectTransform tagParent = tagRect.parent as RectTransform;
+        if (tagParent == null)
+        {
+            Debug.LogError("The item name tag must have a RectTransform parent.", itemTag);
+            return;
+        }
+
+        float maxWidth = Mathf.Min(480f, tagParent.rect.width - 32f);
+        float maxHeight = tagParent.rect.height - 32f;
+        if (maxWidth <= 0f || maxHeight <= 0f)
+        {
+            Debug.LogError("The item name tag's parent is too small to display the tag.", itemTag);
+            return;
+        }
+
+        float width = Mathf.Min(maxWidth, Mathf.Max(120f, itemTag.preferredWidth + 24f));
+        tagRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        itemTag.horizontalOverflow = HorizontalWrapMode.Wrap;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(tagRect);
+
+        float preferredHeight = itemTag.preferredHeight + 16f;
+        float height = Mathf.Min(
+            maxHeight,
+            Mathf.Max(itemTagFontSize + 16f, preferredHeight));
+        tagRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+
+        if (preferredHeight > maxHeight)
+        {
+            itemTag.resizeTextMinSize = Mathf.Min(itemTagFontSize, 12);
+            itemTag.resizeTextMaxSize = itemTagFontSize;
+            itemTag.resizeTextForBestFit = true;
+            itemTag.verticalOverflow = VerticalWrapMode.Truncate;
+        }
+
         tagRect.localScale = Vector3.one;
         if (itemTag.canvas.renderMode == RenderMode.WorldSpace)
         {

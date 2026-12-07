@@ -6,6 +6,8 @@ public class ClickManager : MonoBehaviour
     public PlayerMovement player;
     public Camera mainCamera;
     public GameManager gameManager;
+    [SerializeField] private bool debugBookPuzzleClickDetection = true;
+    private Ladder activeLadder;
 
     private void Awake()
     {
@@ -21,15 +23,36 @@ public class ClickManager : MonoBehaviour
 
     private void Update()
     {
+        if (GameOverController.IsGameOver)
+            return;
+
+        bool clickedToggleButton = false;
+        if (Input.GetMouseButtonDown(0))
+        {
+            clickedToggleButton = OpenCloseToggle.IsPointerOverToggleButton();
+            bool clickedInventorySlot =
+                (gameManager != null && gameManager.IsPointerOverInventorySlot()) ||
+                clickedToggleButton;
+            if (BookPuzzleController.HandlePuzzleClick(
+                    Input.mousePosition,
+                    clickedInventorySlot))
+                return;
+
+            if (ClockPuzzleController.HandlePuzzleClick(
+                    Input.mousePosition,
+                    clickedInventorySlot))
+                return;
+        }
+
         if (OpenCloseToggle.IsWorldInteractionBlocked)
         {
+            if (Input.GetMouseButtonDown(0) && debugBookPuzzleClickDetection)
+                Debug.Log("[BookPuzzleClick] World interaction is blocked by an open toggle.", this);
+
             if (player != null)
                 player.Stop();
             return;
         }
-
-        if (GameOverController.IsGameOver)
-            return;
 
         if (!Input.GetMouseButtonDown(0))
             return;
@@ -38,8 +61,12 @@ public class ClickManager : MonoBehaviour
             UnityEngine.EventSystems.EventSystem.current;
         bool pointerOverUI =
             eventSystem != null && eventSystem.IsPointerOverGameObject();
-        if (gameManager.IsPointerOverInventorySlot())
+        if (gameManager.IsPointerOverInventorySlot() || clickedToggleButton)
+        {
+            if (debugBookPuzzleClickDetection)
+                Debug.Log("[BookPuzzleClick] Click ignored over an inventory slot or toggle button.", this);
             return;
+        }
 
         Vector3 mousePosition = mainCamera.ScreenToWorldPoint(
             Input.mousePosition
@@ -51,6 +78,73 @@ public class ClickManager : MonoBehaviour
         );
 
         Collider2D[] hitColliders = Physics2D.OverlapPointAll(clickPosition);
+        if (debugBookPuzzleClickDetection)
+        {
+            string[] colliderNames = new string[hitColliders.Length];
+            for (int i = 0; i < hitColliders.Length; i++)
+                colliderNames[i] = hitColliders[i].name;
+
+            Debug.Log(
+                $"[BookPuzzleClick] World point {clickPosition}; over UI: {pointerOverUI}; " +
+                $"overlapping colliders: [{string.Join(", ", colliderNames)}].",
+                this);
+        }
+
+        foreach (Collider2D hitCollider in hitColliders)
+        {
+            BookPuzzleAccessTarget bookPuzzleTarget =
+                hitCollider.GetComponentInParent<BookPuzzleAccessTarget>();
+            if (bookPuzzleTarget == null)
+                continue;
+
+            if (activeLadder != null)
+                activeLadder.StopUsing();
+            activeLadder = null;
+            if (debugBookPuzzleClickDetection)
+                Debug.Log(
+                    $"[BookPuzzleClick] DETECTED target '{bookPuzzleTarget.name}' via collider '{hitCollider.name}'.",
+                    bookPuzzleTarget);
+            bookPuzzleTarget.Interact(player);
+            return;
+        }
+
+        if (debugBookPuzzleClickDetection)
+            Debug.Log("[BookPuzzleClick] No BookPuzzleAccessTarget was hit by this click.", this);
+
+        if (!pointerOverUI)
+        {
+            foreach (Collider2D hitCollider in hitColliders)
+            {
+                ItemData item = hitCollider.GetComponentInParent<ItemData>();
+                if (item == null)
+                    continue;
+
+                if (activeLadder != null)
+                    activeLadder.StopUsing();
+                activeLadder = null;
+                GoToItem(item);
+                return;
+            }
+
+            if (activeLadder != null && activeLadder.IsInUse)
+            {
+                activeLadder.HandleClick(player, clickPosition);
+                return;
+            }
+
+            activeLadder = null;
+            foreach (Collider2D hitCollider in hitColliders)
+            {
+                Ladder ladder = hitCollider.GetComponentInParent<Ladder>();
+                if (ladder == null)
+                    continue;
+
+                ladder.Enter(player);
+                activeLadder = ladder.IsInUse ? ladder : null;
+                return;
+            }
+        }
+
         foreach (Collider2D hitCollider in hitColliders)
         {
             ItemUseTarget itemUseTarget = hitCollider.GetComponentInParent<ItemUseTarget>();
@@ -70,6 +164,11 @@ public class ClickManager : MonoBehaviour
 
             if (itemUseTarget.HasBeenUsed)
             {
+                ClockPuzzleController usedTargetClock =
+                    itemUseTarget.GetComponentInParent<ClockPuzzleController>();
+                if (usedTargetClock != null && usedTargetClock.TryOpenPuzzle())
+                    return;
+
                 Debug.LogWarning($"'{itemUseTarget.name}' has already been used.", itemUseTarget);
                 return;
             }
@@ -107,6 +206,17 @@ public class ClickManager : MonoBehaviour
             return;
         }
 
+        if (!pointerOverUI)
+        {
+            foreach (Collider2D hitCollider in hitColliders)
+            {
+                ClockPuzzleController clockPuzzle =
+                    hitCollider.GetComponentInParent<ClockPuzzleController>();
+                if (clockPuzzle != null && clockPuzzle.TryOpenPuzzle())
+                    return;
+            }
+        }
+
         if (pointerOverUI)
         {
             if (!string.IsNullOrWhiteSpace(gameManager.selectedItemID))
@@ -127,16 +237,6 @@ public class ClickManager : MonoBehaviour
             if (shake != null)
             {
                 player.MoveToContact(hitCollider, shake.StartShake);
-                return;
-            }
-        }
-
-        foreach (Collider2D hitCollider in hitColliders)
-        {
-            ItemData item = hitCollider.GetComponentInParent<ItemData>();
-            if (item != null)
-            {
-                GoToItem(item);
                 return;
             }
         }
@@ -187,6 +287,7 @@ public class ClickManager : MonoBehaviour
                 System.StringComparison.OrdinalIgnoreCase))
         {
             GameManager.collectedItems.Add(new InventoryItemData(item));
+            item.MarkCollected();
             foreach(GameObject g in item.objectsToRemove)
                 Destroy(g);
             //Debug.Log("Item colected: " + item.itemID);

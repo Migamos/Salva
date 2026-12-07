@@ -1,13 +1,21 @@
 using UnityEngine;
 using System.Collections;
 
-public class GuardMovement : MonoBehaviour
+public class GuardMovement : MonoBehaviour, IRoomStateParticipant
 {
+    private struct RoomState
+    {
+        public Vector2 targetPosition;
+        public bool isMoving;
+        public bool markChandelierReachedOnArrival;
+    }
+
     [SerializeField] private Transform destination;
     [SerializeField, Min(0.01f)] private float moveSpeed = 2f;
 
     private Vector2 targetPosition;
     private bool isMoving;
+    private bool markChandelierReachedOnArrival;
 
     public void MoveToDestination()
     {
@@ -42,6 +50,17 @@ public class GuardMovement : MonoBehaviour
         StartCoroutine(ShowGameOverAfterArrival());
     }
 
+    public void MarkChandelierArrivalOnArrival()
+    {
+        if (!isMoving)
+        {
+            Debug.LogError("The guard must be moving before marking its chandelier arrival.", this);
+            return;
+        }
+
+        markChandelierReachedOnArrival = true;
+    }
+
     private IEnumerator ShowGameOverAfterArrival()
     {
         yield return new WaitUntil(() => !isMoving);
@@ -70,6 +89,32 @@ public class GuardMovement : MonoBehaviour
                 targetPosition.y,
                 transform.position.z);
             isMoving = false;
+
+            if (markChandelierReachedOnArrival)
+            {
+                markChandelierReachedOnArrival = false;
+                GameManager.MarkGuardReachedChandelier();
+            }
         }
+    }
+
+    public object CaptureRoomState()
+    {
+        return new RoomState
+        {
+            targetPosition = targetPosition,
+            isMoving = isMoving,
+            markChandelierReachedOnArrival = markChandelierReachedOnArrival
+        };
+    }
+
+    public void RestoreRoomState(object state)
+    {
+        if (!(state is RoomState savedState))
+            return;
+
+        targetPosition = savedState.targetPosition;
+        isMoving = savedState.isMoving;
+        markChandelierReachedOnArrival = savedState.markChandelierReachedOnArrival;
     }
 }
