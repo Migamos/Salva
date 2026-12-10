@@ -1281,6 +1281,8 @@ MonoBehaviour:
   animator: {fileID: 297897537}
   walkingSound: {fileID: 8300000, guid: fc1abd66cf80e2d4bbc99656885f68f2, type: 3}
   walkingVolume: 1
+  angrySound: {fileID: 8300000, guid: 6615e95b4199a874290e9f0d5037d3a1, type: 3}
+  angryVolume: 1
 --- !u!114 &239907538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1305,7 +1307,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
 --- !u!1 &297897531
@@ -4761,6 +4763,8 @@ GameObject:
   - component: {fileID: 1056566189}
   - component: {fileID: 1056566191}
   - component: {fileID: 1056566192}
+  - component: {fileID: 1056566193}
+  - component: {fileID: 1056566194}
   m_Layer: 5
   m_Name: Book
   m_TagString: Untagged
@@ -4785,7 +4789,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -150, y: 100}
-  m_SizeDelta: {x: 206, y: 108}
+  m_SizeDelta: {x: 191, y: 113}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1056566189
 MonoBehaviour:
@@ -4894,13 +4898,70 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   toggle: {fileID: 1275277896}
-  openSprite: {fileID: -7298761037962717511, guid: 1cef6237bae4070479d4a79e3ab5e884, type: 3}
+  openSprite: {fileID: 2885028956951492242, guid: 97300057bb06e454c9e519ba70d0952d, type: 3}
   closedSprite: {fileID: 2885028956951492242, guid: 97300057bb06e454c9e519ba70d0952d, type: 3}
   startsOpen: 0
   blockWorldInteractionWhenOpen: 1
   toggleCooldown: 0.25
   toggleSound: {fileID: 0}
   toggleSoundVolume: 1
+--- !u!114 &1056566193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056566187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7447a7ba05f6fae4c95ececfcba4bbd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverEffect
+--- !u!114 &1056566194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056566187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1056566193}
+          m_TargetAssemblyTypeName: HoverEffect, Assembly-CSharp
+          m_MethodName: OnHoverEnterEffect
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1056566193}
+          m_TargetAssemblyTypeName: HoverEffect, Assembly-CSharp
+          m_MethodName: OnHoverExitEffect
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1189924630
 GameObject:
   m_ObjectHideFlags: 0
@@ -6100,7 +6161,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1360275019
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6622,13 +6683,13 @@ MonoBehaviour:
   duration: 1
   strength: 1.5
   shakeSpeed: 5
-  shakeSound: {fileID: 0}
+  shakeSound: {fileID: 8300000, guid: abff545e6df475d4dbf0c015fc5461ec, type: 3}
   shakeSoundVolume: 1
   itemToDrop: {fileID: 1689899433}
   dropPoint: {fileID: 0}
   dropOnlyOnce: 1
   replacementObject: {fileID: 1689899433}
-  dropSound: {fileID: 0}
+  dropSound: {fileID: 8300000, guid: da5ada2f14b8ef34196f692d764c3159, type: 3}
   dropSoundVolume: 1
   onDropCompleted:
     m_PersistentCalls:

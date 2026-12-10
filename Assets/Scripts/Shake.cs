@@ -95,9 +95,9 @@ public class Shake : MonoBehaviour, IRoomStateParticipant
         }
 
         transform.position = startPosition;
-        isShaking = false;
 
         bool didDropItem = false;
+        AudioSource dropAudioSource = null;
         if (itemToDrop != null &&
             itemToDrop != replacementObject &&
             (!dropOnlyOnce || !itemDropped))
@@ -118,7 +118,8 @@ public class Shake : MonoBehaviour, IRoomStateParticipant
                 itemData.SetDropSource(this, dropIndex);
             itemDropped = true;
             didDropItem = true;
-            PlaySoundAtPosition(dropSound, dropSoundVolume, dropRecord.position, "Drop");
+            dropAudioSource = PlaySoundAtPosition(
+                dropSound, dropSoundVolume, dropRecord.position, "Drop");
         }
 
         bool replacedObject = replacementObject != null && replacementObject != gameObject;
@@ -128,7 +129,22 @@ public class Shake : MonoBehaviour, IRoomStateParticipant
                 replacementObject.transform.SetParent(null, true);
 
             replacementObject.SetActive(true);
+
+            foreach (Renderer renderer in GetComponentsInChildren<Renderer>(true))
+                renderer.enabled = false;
+
+            foreach (Collider2D collider in GetComponentsInChildren<Collider2D>(true))
+                collider.enabled = false;
+
+            if (!didDropItem)
+                dropAudioSource = PlaySoundAtPosition(
+                    dropSound, dropSoundVolume, replacementObject.transform.position, "Drop");
         }
+
+        if (dropAudioSource != null)
+            yield return new WaitWhile(() => dropAudioSource != null && dropAudioSource.isPlaying);
+
+        isShaking = false;
 
         if (didDropItem || replacedObject)
         {

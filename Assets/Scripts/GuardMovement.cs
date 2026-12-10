@@ -15,11 +15,15 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
     [SerializeField] private Animator animator;
     [SerializeField] private AudioClip walkingSound;
     [SerializeField, Range(0f, 1f)] private float walkingVolume = 1f;
+    [SerializeField] private AudioClip angrySound;
+    [SerializeField, Range(0f, 1f)] private float angryVolume = 1f;
 
     private Vector2 targetPosition;
     private bool isMoving;
+    private bool isWaitingForAngrySound;
     private bool markChandelierReachedOnArrival;
     private AudioSource walkingAudioSource;
+    private AudioSource angryAudioSource;
 
     private void Awake()
     {
@@ -29,18 +33,29 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
         if (walkingSound == null)
         {
             Debug.LogError("Assign the guard walking AudioClip.", this);
-            return;
+        }
+        else
+        {
+            walkingAudioSource = GetComponent<AudioSource>();
+            if (walkingAudioSource == null)
+                walkingAudioSource = gameObject.AddComponent<AudioSource>();
+
+            walkingAudioSource.clip = walkingSound;
+            walkingAudioSource.playOnAwake = false;
+            walkingAudioSource.loop = true;
+            walkingAudioSource.volume = walkingVolume;
+            walkingAudioSource.spatialBlend = 0f;
         }
 
-        walkingAudioSource = GetComponent<AudioSource>();
-        if (walkingAudioSource == null)
-            walkingAudioSource = gameObject.AddComponent<AudioSource>();
-
-        walkingAudioSource.clip = walkingSound;
-        walkingAudioSource.playOnAwake = false;
-        walkingAudioSource.loop = true;
-        walkingAudioSource.volume = walkingVolume;
-        walkingAudioSource.spatialBlend = 0f;
+        if (angrySound != null)
+        {
+            angryAudioSource = gameObject.AddComponent<AudioSource>();
+            angryAudioSource.playOnAwake = false;
+            angryAudioSource.loop = false;
+            angryAudioSource.clip = angrySound;
+            angryAudioSource.volume = angryVolume;
+            angryAudioSource.spatialBlend = 0f;
+        }
     }
 
     public void MoveToDestination()
@@ -63,7 +78,60 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
             spriteRenderer.bounds.min.y - transform.position.y);
         targetPosition = (Vector2)destination.position - bottomCenterOffset;
         isMoving = true;
-        SetWalking(true);
+
+        if (angrySound == null)
+        {
+            SetWalking(true);
+            return;
+        }
+
+        isWaitingForAngrySound = true;
+        if (!PlayAngrySound())
+        {
+            isWaitingForAngrySound = false;
+            SetWalking(true);
+            return;
+        }
+
+        StartCoroutine(BeginWalkingAfterAngrySound());
+    }
+
+    private IEnumerator BeginWalkingAfterAngrySound()
+    {
+        yield return new WaitWhile(() => angryAudioSource.isPlaying);
+        isWaitingForAngrySound = false;
+
+        if (isMoving)
+            SetWalking(true);
+    }
+
+    private bool PlayAngrySound()
+    {
+        if (angrySound.loadState == AudioDataLoadState.Unloaded &&
+            !angrySound.LoadAudioData())
+        {
+            Debug.LogError($"Could not load the angry sound '{angrySound.name}'.", this);
+            return false;
+        }
+
+        if (angrySound.loadState != AudioDataLoadState.Loaded)
+        {
+            Debug.LogWarning(
+                $"Angry sound '{angrySound.name}' is not loaded yet " +
+                $"(state: {angrySound.loadState}).",
+                this);
+            return false;
+        }
+
+        angryAudioSource.Play();
+        if (angryAudioSource.isPlaying)
+        {
+            Debug.Log($"Angry sound '{angrySound.name}' is playing.", this);
+            return true;
+        }
+
+        Debug.LogWarning($"Angry sound '{angrySound.name}' did not start playing.", this);
+        return false;
     }
 
     public void ShowGameOverOneSecondAfterArrival()
@@ -97,7 +165,7 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
 
     private void Update()
     {
-        if (!isMoving)
+        if (!isMoving || isWaitingForAngrySound)
             return;
 
         Vector2 nextPosition = Vector2.MoveTowards(
@@ -143,6 +211,7 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
 
         targetPosition = savedState.targetPosition;
         isMoving = savedState.isMoving;
+        isWaitingForAngrySound = false;
         markChandelierReachedOnArrival = savedState.markChandelierReachedOnArrival;
         SetWalking(isMoving);
     }
