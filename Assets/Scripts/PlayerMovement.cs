@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Collider2D movementCollider;
     [SerializeField] private Collider2D interactionCollider;
     [SerializeField] private SpriteRenderer playerSpriteRenderer;
+    [SerializeField] private Animator animator;
 
     private Vector3 targetPosition;
     private Action onArrival;
@@ -32,6 +33,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         if (interactionCollider == null)
             interactionCollider = GetComponent<Collider2D>();
 
@@ -76,6 +80,7 @@ public class PlayerMovement : MonoBehaviour
                 isMoving = false;
                 onArrival = null;
                 ignoreWalkableAreaForCurrentMove = false;
+                SetWalking(false);
                 return;
             }
 
@@ -87,6 +92,7 @@ public class PlayerMovement : MonoBehaviour
                     isMoving = false;
                     onArrival = null;
                     ignoreWalkableAreaForCurrentMove = false;
+                    SetWalking(false);
                     return;
                 }
             }
@@ -185,6 +191,7 @@ public class PlayerMovement : MonoBehaviour
         onArrival = arrivalAction;
         ignoreWalkableAreaForCurrentMove = ignoreWalkableArea;
         isMoving = true;
+        SetWalking(true);
     }
 
     public void Stop()
@@ -193,6 +200,7 @@ public class PlayerMovement : MonoBehaviour
         onArrival = null;
         isMoving = false;
         ignoreWalkableAreaForCurrentMove = false;
+        SetWalking(false);
     }
 
     private bool IsInsideWalkableArea(Vector3 playerPosition)
@@ -227,6 +235,7 @@ public class PlayerMovement : MonoBehaviour
             targetPosition = transform.position;
             onArrival = contactAction;
             isMoving = false;
+            SetWalking(false);
             CompleteMove();
             return;
         }
@@ -275,15 +284,23 @@ public class PlayerMovement : MonoBehaviour
         }
 
         isMoving = true;
+        SetWalking(true);
     }
 
     private void CompleteMove()
     {
         isMoving = false;
         ignoreWalkableAreaForCurrentMove = false;
+        SetWalking(false);
 
         Action callback = onArrival;
         onArrival = null;
         callback?.Invoke();
+    }
+
+    private void SetWalking(bool walking)
+    {
+        if (animator != null)
+            animator.SetBool("IsWalking", walking);
     }
 }

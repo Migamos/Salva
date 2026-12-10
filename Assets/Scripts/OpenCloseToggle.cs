@@ -12,10 +12,15 @@ public class OpenCloseToggle : MonoBehaviour, IRoomStateParticipant
     [SerializeField] private Sprite closedSprite;
     [SerializeField] private bool startsOpen;
     [SerializeField] private bool blockWorldInteractionWhenOpen;
+    [SerializeField, Min(0f)] private float toggleCooldown;
+    [SerializeField] private AudioClip toggleSound;
+    [SerializeField, Range(0f, 1f)] private float toggleSoundVolume = 1f;
 
     private bool isOpen;
     private SpriteRenderer spriteRenderer;
     private Image image;
+    private AudioSource toggleAudioSource;
+    private float nextToggleTime;
 
     public static bool IsWorldInteractionBlocked =>
         worldInteractionBlocker != null &&
@@ -56,6 +61,17 @@ public class OpenCloseToggle : MonoBehaviour, IRoomStateParticipant
         spriteRenderer = GetComponent<SpriteRenderer>();
         image = GetComponent<Image>();
 
+        if (toggleSound != null)
+        {
+            toggleAudioSource = GetComponent<AudioSource>();
+            if (toggleAudioSource == null)
+                toggleAudioSource = gameObject.AddComponent<AudioSource>();
+
+            toggleAudioSource.playOnAwake = false;
+            toggleAudioSource.loop = false;
+            toggleAudioSource.spatialBlend = 0f;
+        }
+
         isOpen = toggle != null ? toggle.activeSelf : startsOpen;
         if (blockWorldInteractionWhenOpen)
             worldInteractionBlocker = this;
@@ -71,6 +87,9 @@ public class OpenCloseToggle : MonoBehaviour, IRoomStateParticipant
 
     public void ToggleState()
     {
+        if (Time.unscaledTime < nextToggleTime)
+            return;
+
         if (IsWorldInteractionBlocked && worldInteractionBlocker != this)
             return;
 
@@ -83,6 +102,10 @@ public class OpenCloseToggle : MonoBehaviour, IRoomStateParticipant
         }
 
         UpdateSprite();
+        nextToggleTime = Time.unscaledTime + toggleCooldown;
+
+        if (toggleSound != null && toggleAudioSource != null)
+            toggleAudioSource.PlayOneShot(toggleSound, toggleSoundVolume);
     }
 
     public object CaptureRoomState()

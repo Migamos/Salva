@@ -1375,6 +1375,9 @@ MonoBehaviour:
   closedSprite: {fileID: -7343334851846202734, guid: 4a2813c7026f9f34593d803831c864c6, type: 3}
   startsOpen: 0
   blockWorldInteractionWhenOpen: 0
+  toggleCooldown: 0.25
+  toggleSound: {fileID: 8300000, guid: 23f7d7d6d163eee4680ead0766e63cf7, type: 3}
+  toggleSoundVolume: 1
 --- !u!114 &429786994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2134,6 +2137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
   transitionAnim: {fileID: 1519246793}
+  mainSong: {fileID: 8300000, guid: ff877c0e3ae490d49a66bc2b12da8af2, type: 3}
 --- !u!1 &538889075
 GameObject:
   m_ObjectHideFlags: 0
@@ -2962,7 +2966,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: e89c054fc90228a45904f8107c0eafc3, type: 3}
     m_FontSize: 6
     m_FontStyle: 0
     m_BestFit: 0
@@ -4408,6 +4412,7 @@ MonoBehaviour:
   closedSprite: {fileID: 2885028956951492242, guid: 97300057bb06e454c9e519ba70d0952d, type: 3}
   startsOpen: 0
   blockWorldInteractionWhenOpen: 1
+  toggleCooldown: 0.25
 --- !u!1 &1172424949
 GameObject:
   m_ObjectHideFlags: 0
@@ -7294,6 +7299,8 @@ MonoBehaviour:
   spawnPointId: Room1FromRoom2
   progressionRequirement: 0
   bookPuzzleController: {fileID: 0}
+  unlockSound: {fileID: 0}
+  unlockVolume: 1
 --- !u!61 &1913424652
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7503,6 +7510,7 @@ MonoBehaviour:
   movementCollider: {fileID: 1392025305}
   interactionCollider: {fileID: 1965091552}
   playerSpriteRenderer: {fileID: 0}
+  animator: {fileID: 2102088389}
 --- !u!61 &1965091552
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7979,6 +7987,7 @@ GameObject:
   - component: {fileID: 2102088386}
   - component: {fileID: 2102088388}
   - component: {fileID: 2102088387}
+  - component: {fileID: 2102088389}
   m_Layer: 0
   m_Name: Pivot
   m_TagString: Untagged
@@ -8087,6 +8096,28 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!95 &2102088389
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102088384}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6453d15d5fd417644964b13b80f7156a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2115570844
 GameObject:
   m_ObjectHideFlags: 0

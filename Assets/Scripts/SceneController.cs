@@ -8,6 +8,7 @@ public class SceneController : MonoBehaviour
 {
     public static SceneController Instance;
     [SerializeField] Animator transitionAnim;
+    [SerializeField] private AudioClip mainSong;
 
     private static string pendingSpawnPointId;
 
@@ -23,6 +24,8 @@ public class SceneController : MonoBehaviour
 
     private void Awake()
     {
+        MainMusicPlayer.EnsurePlaying(mainSong);
+
         if (Instance == null)
         {
             Instance = this;

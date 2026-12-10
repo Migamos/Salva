@@ -12,10 +12,36 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
 
     [SerializeField] private Transform destination;
     [SerializeField, Min(0.01f)] private float moveSpeed = 2f;
+    [SerializeField] private Animator animator;
+    [SerializeField] private AudioClip walkingSound;
+    [SerializeField, Range(0f, 1f)] private float walkingVolume = 1f;
 
     private Vector2 targetPosition;
     private bool isMoving;
     private bool markChandelierReachedOnArrival;
+    private AudioSource walkingAudioSource;
+
+    private void Awake()
+    {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (walkingSound == null)
+        {
+            Debug.LogError("Assign the guard walking AudioClip.", this);
+            return;
+        }
+
+        walkingAudioSource = GetComponent<AudioSource>();
+        if (walkingAudioSource == null)
+            walkingAudioSource = gameObject.AddComponent<AudioSource>();
+
+        walkingAudioSource.clip = walkingSound;
+        walkingAudioSource.playOnAwake = false;
+        walkingAudioSource.loop = true;
+        walkingAudioSource.volume = walkingVolume;
+        walkingAudioSource.spatialBlend = 0f;
+    }
 
     public void MoveToDestination()
     {
@@ -37,6 +63,7 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
             spriteRenderer.bounds.min.y - transform.position.y);
         targetPosition = (Vector2)destination.position - bottomCenterOffset;
         isMoving = true;
+        SetWalking(true);
     }
 
     public void ShowGameOverOneSecondAfterArrival()
@@ -89,6 +116,7 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
                 targetPosition.y,
                 transform.position.z);
             isMoving = false;
+            SetWalking(false);
 
             if (markChandelierReachedOnArrival)
             {
@@ -116,5 +144,25 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
         targetPosition = savedState.targetPosition;
         isMoving = savedState.isMoving;
         markChandelierReachedOnArrival = savedState.markChandelierReachedOnArrival;
+        SetWalking(isMoving);
+    }
+
+    private void SetWalking(bool walking)
+    {
+        if (animator != null)
+            animator.SetBool("IsWalking", walking);
+
+        if (walkingAudioSource == null)
+            return;
+
+        if (walking)
+        {
+            if (!walkingAudioSource.isPlaying)
+                walkingAudioSource.Play();
+        }
+        else if (walkingAudioSource.isPlaying)
+        {
+            walkingAudioSource.Stop();
+        }
     }
 }
