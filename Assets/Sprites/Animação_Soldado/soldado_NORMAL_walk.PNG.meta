@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 211d208fbf911d346845bf590151e6b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8613804080874408989
+    second: soldado_NORMAL_walk_0
+  - first:
+      213: 9094804848821391955
+    second: soldado_NORMAL_walk_1
+  - first:
+      213: 3154111187259485078
+    second: soldado_NORMAL_walk_2
+  - first:
+      213: 6279651849807338616
+    second: soldado_NORMAL_walk_3
+  - first:
+      213: 1252555261939807310
+    second: soldado_NORMAL_walk_4
+  - first:
+      213: 4869390983382756587
+    second: soldado_NORMAL_walk_5
+  - first:
+      213: -9191691310144185868
+    second: soldado_NORMAL_walk_6
+  - first:
+      213: -5601716397060558102
+    second: soldado_NORMAL_walk_7
+  - first:
+      213: 551037323302672765
+    second: soldado_NORMAL_walk_8
+  - first:
+      213: -6893014399193260878
+    second: soldado_NORMAL_walk_9
+  - first:
+      213: 1707206624400029214
+    second: soldado_NORMAL_walk_10
+  - first:
+      213: 8554774306830215693
+    second: soldado_NORMAL_walk_11
+  - first:
+      213: -8902512508388223627
+    second: soldado_NORMAL_walk_12
+  - first:
+      213: 6865994157581182088
+    second: soldado_NORMAL_walk_13
+  - first:
+      213: 3559442219983225986
+    second: soldado_NORMAL_walk_14
+  - first:
+      213: 708940863765491474
+    second: soldado_NORMAL_walk_15
+  - first:
+      213: 7918728317983997875
+    second: soldado_NORMAL_walk_16
+  - first:
+      213: -5300347037984890582
+    second: soldado_NORMAL_walk_17
+  - first:
+      213: 2625461599652422633
+    second: soldado_NORMAL_walk_18
+  - first:
+      213: 9134269594373487709
+    second: soldado_NORMAL_walk_19
+  - first:
+      213: -7107748696848029920
+    second: soldado_NORMAL_walk_20
+  - first:
+      213: 8332045833567617007
+    second: soldado_NORMAL_walk_21
+  - first:
+      213: 3106391963260761694
+    second: soldado_NORMAL_walk_22
+  - first:
+      213: -5429032449475348525
+    second: soldado_NORMAL_walk_23
+  - first:
+      213: 2781322433766937547
+    second: soldado_NORMAL_walk_24
+  - first:
+      213: 3243496181958191403
+    second: soldado_NORMAL_walk_25
+  - first:
+      213: -1374283451687705854
+    second: soldado_NORMAL_walk_26
+  - first:
+      213: 2822633001209103916
+    second: soldado_NORMAL_walk_27
+  - first:
+      213: -5452231330416768252
+    second: soldado_NORMAL_walk_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 1028
+        width: 177
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c44557c216a8770800000000000000
+      internalID: 8613804080874408989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_1
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 1028
+        width: 204
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352df7bd2dc373e70800000000000000
+      internalID: 9094804848821391955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_2
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 1026
+        width: 185
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69befa2e967a5cb20800000000000000
+      internalID: 3154111187259485078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_3
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1028
+        width: 188
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c14ec161ec52750800000000000000
+      internalID: 6279651849807338616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_4
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1028
+        width: 161
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44f779df58f16110800000000000000
+      internalID: 1252555261939807310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_5
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 1029
+        width: 154
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bece40ddc4d839340800000000000000
+      internalID: 4869390983382756587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_6
+      rect:
+        serializedVersion: 2
+        x: 1525
+        y: 1028
+        width: 200
+        height: 449
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f99fcdf37d807080800000000000000
+      internalID: -9191691310144185868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_7
+      rect:
+        serializedVersion: 2
+        x: 1786
+        y: 1027
+        width: 182
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae279b4bd94b242b0800000000000000
+      internalID: -5601716397060558102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_8
+      rect:
+        serializedVersion: 2
+        x: 2037
+        y: 1027
+        width: 177
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d791079a68da5a700800000000000000
+      internalID: 551037323302672765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_9
+      rect:
+        serializedVersion: 2
+        x: 2274
+        y: 1027
+        width: 204
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bcde68bce71750a0800000000000000
+      internalID: -6893014399193260878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_10
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 527
+        width: 186
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16be85316731b710800000000000000
+      internalID: 1707206624400029214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_11
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 527
+        width: 188
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ae04c28e9a8b670800000000000000
+      internalID: 8554774306830215693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_12
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 528
+        width: 161
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5755c098a0ce37480800000000000000
+      internalID: -8902512508388223627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_13
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 528
+        width: 154
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884a8880f49e84f50800000000000000
+      internalID: 6865994157581182088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_14
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 528
+        width: 200
+        height: 449
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284c0a027dda56130800000000000000
+      internalID: 3559442219983225986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_15
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 527
+        width: 182
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f208f95f9a6d900800000000000000
+      internalID: 708940863765491474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 526
+        width: 178
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf33423379f4ed60800000000000000
+      internalID: 7918728317983997875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 526
+        width: 204
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21ed9e83726176b0800000000000000
+      internalID: -5300347037984890582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_18
+      rect:
+        serializedVersion: 2
+        x: 2033
+        y: 527
+        width: 186
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e326b22a638f6420800000000000000
+      internalID: 2625461599652422633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_19
+      rect:
+        serializedVersion: 2
+        x: 2281
+        y: 527
+        width: 189
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c7847fcc173ce70800000000000000
+      internalID: 9134269594373487709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_20
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 27
+        width: 161
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027a0abf7343c5d90800000000000000
+      internalID: -7107748696848029920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_21
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 27
+        width: 154
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef32126a8f51a370800000000000000
+      internalID: 8332045833567617007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_22
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 27
+        width: 200
+        height: 449
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56394f380f1c1b20800000000000000
+      internalID: 3106391963260761694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_23
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 25
+        width: 182
+        height: 443
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7f3fe50c338a4b0800000000000000
+      internalID: -5429032449475348525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_24
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 24
+        width: 165
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3d086740e399620800000000000000
+      internalID: 2781322433766937547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_25
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 25
+        width: 165
+        height: 456
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2924fbb796330d20800000000000000
+      internalID: 3243496181958191403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_26
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 25
+        width: 189
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203e4716b709dece0800000000000000
+      internalID: -1374283451687705854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_27
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 25
+        width: 202
+        height: 454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c260d5872c10c2720800000000000000
+      internalID: 2822633001209103916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soldado_NORMAL_walk_28
+      rect:
+        serializedVersion: 2
+        x: 2043
+        y: 25
+        width: 164
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40bc04dfd78c554b0800000000000000
+      internalID: -5452231330416768252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      soldado_NORMAL_walk_0: 8613804080874408989
+      soldado_NORMAL_walk_1: 9094804848821391955
+      soldado_NORMAL_walk_10: 1707206624400029214
+      soldado_NORMAL_walk_11: 8554774306830215693
+      soldado_NORMAL_walk_12: -8902512508388223627
+      soldado_NORMAL_walk_13: 6865994157581182088
+      soldado_NORMAL_walk_14: 3559442219983225986
+      soldado_NORMAL_walk_15: 708940863765491474
+      soldado_NORMAL_walk_16: 7918728317983997875
+      soldado_NORMAL_walk_17: -5300347037984890582
+      soldado_NORMAL_walk_18: 2625461599652422633
+      soldado_NORMAL_walk_19: 9134269594373487709
+      soldado_NORMAL_walk_2: 3154111187259485078
+      soldado_NORMAL_walk_20: -7107748696848029920
+      soldado_NORMAL_walk_21: 8332045833567617007
+      soldado_NORMAL_walk_22: 3106391963260761694
+      soldado_NORMAL_walk_23: -5429032449475348525
+      soldado_NORMAL_walk_24: 2781322433766937547
+      soldado_NORMAL_walk_25: 3243496181958191403
+      soldado_NORMAL_walk_26: -1374283451687705854
+      soldado_NORMAL_walk_27: 2822633001209103916
+      soldado_NORMAL_walk_28: -5452231330416768252
+      soldado_NORMAL_walk_3: 6279651849807338616
+      soldado_NORMAL_walk_4: 1252555261939807310
+      soldado_NORMAL_walk_5: 4869390983382756587
+      soldado_NORMAL_walk_6: -9191691310144185868
+      soldado_NORMAL_walk_7: -5601716397060558102
+      soldado_NORMAL_walk_8: 551037323302672765
+      soldado_NORMAL_walk_9: -6893014399193260878
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
