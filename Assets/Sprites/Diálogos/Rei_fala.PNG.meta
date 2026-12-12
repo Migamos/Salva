@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 65e3bb3f94030c248ba15e9ffb9215ca
+guid: 3c8734b02f5c41644a9305847af5344b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3172283953473195569
-    second: jesty_fala_01_0
+      213: 270478550033148135
+    second: Rei_fala_0
+  - first:
+      213: -543688766781343672
+    second: Rei_fala_1
+  - first:
+      213: -1484578027438876309
+    second: Rei_fala_2
+  - first:
+      213: -2272062334906879014
+    second: Rei_fala_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +109,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: jesty_fala_01_0
+      name: "Rei_1_Normal\xE7"
       rect:
         serializedVersion: 2
-        x: 1069
+        x: 43
         y: 0
-        width: 478
-        height: 1026
+        width: 603
+        height: 894
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc1fe824d88c9f3d0800000000000000
-      internalID: -3172283953473195569
+      spriteID: 7e8a616eecee0c300800000000000000
+      internalID: 270478550033148135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rei_2_Falar
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 0
+        width: 603
+        height: 894
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848b0ab72fd6478f0800000000000000
+      internalID: -543688766781343672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rei_3_Nojo
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 0
+        width: 603
+        height: 894
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69d7215628b56be0800000000000000
+      internalID: -1484578027438876309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rei_4_Raiva
+      rect:
+        serializedVersion: 2
+        x: 2076
+        y: 0
+        width: 603
+        height: 894
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3b45428530870e0800000000000000
+      internalID: -2272062334906879014
       vertices: []
       indices: 
       edges: []
@@ -125,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 37a427422a2f2a14ea05c49d70baf6e4
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +210,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      jesty_fala_01_0: -3172283953473195569
+      "Rei_1_Normal\xE7": 270478550033148135
+      Rei_2_Falar: -543688766781343672
+      Rei_3_Nojo: -1484578027438876309
+      Rei_4_Raiva: -2272062334906879014
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
