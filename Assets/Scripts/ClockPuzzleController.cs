@@ -17,9 +17,24 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
     [SerializeField] private GameObject puzzlePanel;
     [SerializeField] private RectTransform clockWindow;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip openSound;
+    [SerializeField, Range(0f, 1f)] private float openVolume = 1f;
+    [SerializeField] private AudioClip rotationSound;
+    [SerializeField, Range(0f, 1f)] private float rotationVolume = 1f;
+    [SerializeField] private AudioClip solvedSound;
+    [SerializeField, Range(0f, 1f)] private float solvedVolume = 1f;
+
+    private const float RotationSoundGraceTime = 0.1f;
+    private const float RotationThresholdDegrees = 0.05f;
+
     private bool isUnlocked;
     private bool isSolved;
     private bool isOpen;
+    private AudioSource rotationAudioSource;
+    private float lastHourAngle;
+    private float lastMinuteAngle;
+    private float lastRotationTime = float.NegativeInfinity;
 
     public static bool HandlePuzzleClick(Vector2 screenPosition, bool clickedInventorySlot)
     {
@@ -62,10 +77,22 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
 
         if (puzzlePanel != null)
             puzzlePanel.SetActive(false);
+
+        if (rotationSound != null)
+        {
+            rotationAudioSource = gameObject.AddComponent<AudioSource>();
+            rotationAudioSource.clip = rotationSound;
+            rotationAudioSource.playOnAwake = false;
+            rotationAudioSource.loop = true;
+            rotationAudioSource.volume = rotationVolume;
+            rotationAudioSource.spatialBlend = 0f;
+        }
     }
 
     private void Update()
     {
+        UpdateRotationSound();
+
         if (!isOpen || isSolved || hourPointer == null || minutePointer == null ||
             openClock == null || closedClock == null ||
             hourPointer.IsDragging || minutePointer.IsDragging)
@@ -73,6 +100,49 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
 
         if (hourPointer.IsCorrectlyPositioned && minutePointer.IsCorrectlyPositioned)
             CompletePuzzle();
+    }
+
+    private void UpdateRotationSound()
+    {
+        if (rotationAudioSource == null)
+            return;
+
+        if (!isOpen || isSolved || hourPointer == null || minutePointer == null)
+        {
+            StopRotationSound();
+            return;
+        }
+
+        float hourAngle = hourPointer.transform.localEulerAngles.z;
+        float minuteAngle = minutePointer.transform.localEulerAngles.z;
+        if (Mathf.Abs(Mathf.DeltaAngle(lastHourAngle, hourAngle)) > RotationThresholdDegrees ||
+            Mathf.Abs(Mathf.DeltaAngle(lastMinuteAngle, minuteAngle)) > RotationThresholdDegrees)
+            lastRotationTime = Time.unscaledTime;
+
+        lastHourAngle = hourAngle;
+        lastMinuteAngle = minuteAngle;
+
+        bool rotating = Time.unscaledTime - lastRotationTime < RotationSoundGraceTime;
+        if (rotating && !rotationAudioSource.isPlaying)
+            rotationAudioSource.Play();
+        else if (!rotating && rotationAudioSource.isPlaying)
+            rotationAudioSource.Stop();
+    }
+
+    private void StopRotationSound()
+    {
+        if (rotationAudioSource != null && rotationAudioSource.isPlaying)
+            rotationAudioSource.Stop();
+    }
+
+    private static void PlaySound(AudioClip clip, float volume)
+    {
+        if (clip == null)
+            return;
+
+        Camera cam = Camera.main;
+        Vector3 position = cam != null ? cam.transform.position : Vector3.zero;
+        AudioSource.PlayClipAtPoint(clip, position, volume);
     }
 
     public object CaptureRoomState()
@@ -108,6 +178,14 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
         puzzlePanel.SetActive(true);
         isOpen = true;
         openPuzzle = this;
+
+        if (hourPointer != null)
+            lastHourAngle = hourPointer.transform.localEulerAngles.z;
+        if (minutePointer != null)
+            lastMinuteAngle = minutePointer.transform.localEulerAngles.z;
+        lastRotationTime = float.NegativeInfinity;
+
+        PlaySound(openSound, openVolume);
         return true;
     }
 
@@ -116,6 +194,7 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
         isSolved = true;
         UpdateClockObjects();
         ClosePuzzle();
+        PlaySound(solvedSound, solvedVolume);
     }
 
     private void ClosePuzzle()
@@ -123,6 +202,8 @@ public class ClockPuzzleController : MonoBehaviour, IRoomStateParticipant
         isOpen = false;
         if (openPuzzle == this)
             openPuzzle = null;
+
+        StopRotationSound();
 
         if (puzzlePanel != null)
             puzzlePanel.SetActive(false);

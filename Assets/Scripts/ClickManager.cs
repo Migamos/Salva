@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ClickManager : MonoBehaviour
@@ -6,7 +5,6 @@ public class ClickManager : MonoBehaviour
     public PlayerMovement player;
     public Camera mainCamera;
     public GameManager gameManager;
-    [SerializeField] private bool debugBookPuzzleClickDetection = true;
     private Ladder activeLadder;
 
     private void Awake()
@@ -23,7 +21,7 @@ public class ClickManager : MonoBehaviour
 
     private void Update()
     {
-        if (GameOverController.IsGameOver)
+        if (GameOverController.IsGameOver || PauseMenuController.IsPaused)
             return;
 
         bool clickedToggleButton = false;
@@ -33,6 +31,9 @@ public class ClickManager : MonoBehaviour
             bool clickedInventorySlot =
                 (gameManager != null && gameManager.IsPointerOverInventorySlot()) ||
                 clickedToggleButton;
+            if (ZoomImageTarget.HandleViewerClick(Input.mousePosition))
+                return;
+
             if (BookPuzzleController.HandlePuzzleClick(
                     Input.mousePosition,
                     clickedInventorySlot))
@@ -46,9 +47,6 @@ public class ClickManager : MonoBehaviour
 
         if (OpenCloseToggle.IsWorldInteractionBlocked)
         {
-            if (Input.GetMouseButtonDown(0) && debugBookPuzzleClickDetection)
-                Debug.Log("[BookPuzzleClick] World interaction is blocked by an open toggle.", this);
-
             if (player != null)
                 player.Stop();
             return;
@@ -62,11 +60,7 @@ public class ClickManager : MonoBehaviour
         bool pointerOverUI =
             eventSystem != null && eventSystem.IsPointerOverGameObject();
         if (gameManager.IsPointerOverInventorySlot() || clickedToggleButton)
-        {
-            if (debugBookPuzzleClickDetection)
-                Debug.Log("[BookPuzzleClick] Click ignored over an inventory slot or toggle button.", this);
             return;
-        }
 
         Vector3 mousePosition = mainCamera.ScreenToWorldPoint(
             Input.mousePosition
@@ -78,17 +72,6 @@ public class ClickManager : MonoBehaviour
         );
 
         Collider2D[] hitColliders = Physics2D.OverlapPointAll(clickPosition);
-        if (debugBookPuzzleClickDetection)
-        {
-            string[] colliderNames = new string[hitColliders.Length];
-            for (int i = 0; i < hitColliders.Length; i++)
-                colliderNames[i] = hitColliders[i].name;
-
-            Debug.Log(
-                $"[BookPuzzleClick] World point {clickPosition}; over UI: {pointerOverUI}; " +
-                $"overlapping colliders: [{string.Join(", ", colliderNames)}].",
-                this);
-        }
 
         foreach (Collider2D hitCollider in hitColliders)
         {
@@ -100,19 +83,36 @@ public class ClickManager : MonoBehaviour
             if (activeLadder != null)
                 activeLadder.StopUsing();
             activeLadder = null;
-            if (debugBookPuzzleClickDetection)
-                Debug.Log(
-                    $"[BookPuzzleClick] DETECTED target '{bookPuzzleTarget.name}' via collider '{hitCollider.name}'.",
-                    bookPuzzleTarget);
             bookPuzzleTarget.Interact(player);
             return;
         }
 
-        if (debugBookPuzzleClickDetection)
-            Debug.Log("[BookPuzzleClick] No BookPuzzleAccessTarget was hit by this click.", this);
-
         if (!pointerOverUI)
         {
+            foreach (Collider2D hitCollider in hitColliders)
+            {
+                Ladder ladder = hitCollider.GetComponentInParent<Ladder>();
+                if (ladder == null ||
+                    !ladder.TryHandleSlideArrowClick(hitCollider))
+                    continue;
+
+                return;
+            }
+
+            foreach (Collider2D hitCollider in hitColliders)
+            {
+                ZoomImageTarget zoomTarget =
+                    hitCollider.GetComponentInParent<ZoomImageTarget>();
+                if (zoomTarget == null)
+                    continue;
+
+                if (activeLadder != null)
+                    activeLadder.StopUsing();
+                activeLadder = null;
+                zoomTarget.Interact(player, hitCollider);
+                return;
+            }
+
             foreach (Collider2D hitCollider in hitColliders)
             {
                 ItemData item = hitCollider.GetComponentInParent<ItemData>();

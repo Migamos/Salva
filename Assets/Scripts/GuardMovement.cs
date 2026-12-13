@@ -3,6 +3,10 @@ using System.Collections;
 
 public class GuardMovement : MonoBehaviour, IRoomStateParticipant
 {
+    private const int GuardAnimationFrameCount = 28;
+    private const string NormalFramePrefix = "soldado_NORMAL_walk_";
+    private const string AffectedFramePrefix = "soldado_walk_";
+
     private struct RoomState
     {
         public Vector2 targetPosition;
@@ -17,11 +21,16 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
     [SerializeField, Range(0f, 1f)] private float walkingVolume = 1f;
     [SerializeField] private AudioClip angrySound;
     [SerializeField, Range(0f, 1f)] private float angryVolume = 1f;
+    [SerializeField] private Sprite[] normalGuardSprites;
+    [SerializeField] private Sprite[] affectedGuardSprites;
+    [SerializeField] private string unlockBookEntryID;
 
     private Vector2 targetPosition;
     private bool isMoving;
     private bool isWaitingForAngrySound;
     private bool markChandelierReachedOnArrival;
+    private SpriteRenderer guardSpriteRenderer;
+    private bool hasLoggedMissingGuardFrame;
     private AudioSource walkingAudioSource;
     private AudioSource angryAudioSource;
 
@@ -29,6 +38,13 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
     {
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
+        guardSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (guardSpriteRenderer == null)
+            Debug.LogError("The guard needs a child SpriteRenderer.", this);
+
+        ValidateGuardSprites(normalGuardSprites, "normal");
+        ValidateGuardSprites(affectedGuardSprites, "affected");
 
         if (walkingSound == null)
         {
@@ -58,6 +74,70 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
         }
     }
 
+    private void LateUpdate()
+    {
+        if (guardSpriteRenderer == null ||
+            guardSpriteRenderer.sprite == null ||
+            normalGuardSprites == null ||
+            affectedGuardSprites == null)
+            return;
+
+        string animatedSpriteName = guardSpriteRenderer.sprite.name;
+        int framePrefixLength;
+        if (animatedSpriteName.StartsWith(
+                AffectedFramePrefix,
+                System.StringComparison.Ordinal))
+            framePrefixLength = AffectedFramePrefix.Length;
+        else if (animatedSpriteName.StartsWith(
+                     NormalFramePrefix,
+                     System.StringComparison.Ordinal))
+            framePrefixLength = NormalFramePrefix.Length;
+        else
+            return;
+
+        if (!int.TryParse(
+                animatedSpriteName.Substring(framePrefixLength),
+                out int frameIndex))
+            return;
+
+        Sprite[] desiredSprites = GameManager.GuardReceivedItem
+            ? affectedGuardSprites
+            : normalGuardSprites;
+        if (frameIndex < 0 ||
+            frameIndex >= desiredSprites.Length ||
+            desiredSprites[frameIndex] == null)
+        {
+            if (!hasLoggedMissingGuardFrame)
+            {
+                Debug.LogError(
+                    $"No guard sprite is assigned for animation frame {frameIndex}.",
+                    this);
+                hasLoggedMissingGuardFrame = true;
+            }
+            return;
+        }
+
+        if (guardSpriteRenderer.sprite != desiredSprites[frameIndex])
+            guardSpriteRenderer.sprite = desiredSprites[frameIndex];
+    }
+
+    private void ValidateGuardSprites(Sprite[] sprites, string variantName)
+    {
+        if (sprites == null || sprites.Length < GuardAnimationFrameCount)
+        {
+            Debug.LogError(
+                $"Assign all {GuardAnimationFrameCount} {variantName} guard animation sprites.",
+                this);
+            return;
+        }
+
+        for (int i = 0; i < GuardAnimationFrameCount; i++)
+        {
+            if (sprites[i] == null)
+                Debug.LogError($"The {variantName} guard animation sprite {i} is not assigned.", this);
+        }
+    }
+
     public void MoveToDestination()
     {
         if (destination == null)
@@ -78,6 +158,7 @@ public class GuardMovement : MonoBehaviour, IRoomStateParticipant
             spriteRenderer.bounds.min.y - transform.position.y);
         targetPosition = (Vector2)destination.position - bottomCenterOffset;
         isMoving = true;
+        BookController.Unlock(unlockBookEntryID);
 
         if (angrySound == null)
         {

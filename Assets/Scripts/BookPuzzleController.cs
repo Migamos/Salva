@@ -37,6 +37,12 @@ public class BookPuzzleController : MonoBehaviour, IRoomStateParticipant
     [SerializeField] private string bookIDSuffix = "book";
     [SerializeField] private NextRoom nextRoomDoor;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip bookPlaceSound;
+    [SerializeField] private AudioClip bookSwapSound; // optional, falls back to bookPlaceSound
+    [SerializeField, Range(0f, 1f)] private float soundVolume = 1f;
+    [SerializeField] private AudioSource audioSource; // optional, see PlaySound
+
     private BookData[] booksInSlots;
     private UnityAction[] slotClickHandlers;
     private int selectedPlacedSlot = -1;
@@ -57,6 +63,8 @@ public class BookPuzzleController : MonoBehaviour, IRoomStateParticipant
                 string.Equals(booksInSlots[2].itemID, "yellowbook", StringComparison.OrdinalIgnoreCase);
         }
     }
+
+    public static bool IsPuzzleOpen => openPuzzle != null && openPuzzle.isOpen;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetOpenPuzzle()
@@ -294,6 +302,7 @@ public class BookPuzzleController : MonoBehaviour, IRoomStateParticipant
         SetSelectedPlacedSlot(-1);
         UpdateBookImage(previousSelectedSlot);
         UpdateBookImage(slotIndex);
+        PlaySound(bookSwapSound != null ? bookSwapSound : bookPlaceSound);
         CompletePuzzleIfSolved();
     }
 
@@ -344,6 +353,7 @@ public class BookPuzzleController : MonoBehaviour, IRoomStateParticipant
         booksInSlots[slotIndex] = placedBook;
         SetSelectedPlacedSlot(-1);
         UpdateBookImage(slotIndex);
+        PlaySound(bookPlaceSound);
         CompletePuzzleIfSolved();
     }
 
@@ -357,6 +367,24 @@ public class BookPuzzleController : MonoBehaviour, IRoomStateParticipant
             Debug.LogError("Assign the next room door for the solved book puzzle.", this);
         else
             nextRoomDoor.Unlock();
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (audioSource != null && audioSource.gameObject.activeInHierarchy)
+        {
+            audioSource.PlayOneShot(clip, soundVolume);
+            return;
+        }
+
+        // Fallback: creates a temporary audio object, so the sound
+        // is not cut off if this puzzle object gets deactivated.
+        Camera cam = Camera.main;
+        Vector3 position = cam != null ? cam.transform.position : Vector3.zero;
+        AudioSource.PlayClipAtPoint(clip, position, soundVolume);
     }
 
     private bool IsSlotEmpty(int slotIndex)

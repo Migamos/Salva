@@ -6,6 +6,10 @@ using UnityEngine.Video;
 public class StartMenuController : MonoBehaviour
 {
     [SerializeField] private AudioClip mainSong;
+    [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private Button creditsBackButton;
+    [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private Button optionsBackButton;
 
     private VideoPlayer backgroundVideoPlayer;
     private RawImage backgroundVideoImage;
@@ -13,6 +17,26 @@ public class StartMenuController : MonoBehaviour
 
     private void Awake()
     {
+        if (creditsPanel != null)
+            creditsPanel.SetActive(false);
+        else
+            Debug.LogError("Assign the credits panel in the Inspector.", this);
+
+        if (creditsBackButton != null)
+            creditsBackButton.onClick.AddListener(CloseCredits);
+        else
+            Debug.LogError("Assign the credits back button in the Inspector.", this);
+
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
+        else
+            Debug.LogError("Assign the options panel in the Inspector.", this);
+
+        if (optionsBackButton != null)
+            optionsBackButton.onClick.AddListener(CloseOptions);
+        else
+            Debug.LogError("Assign the options back button in the Inspector.", this);
+
         MainMusicPlayer.EnsurePlaying(mainSong);
 
         backgroundVideoPlayer = GetComponentInChildren<VideoPlayer>(true);
@@ -62,6 +86,17 @@ public class StartMenuController : MonoBehaviour
         backgroundVideoPlayer.Prepare();
     }
 
+    private void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape))
+            return;
+
+        if (optionsPanel != null && optionsPanel.activeSelf)
+            CloseOptions();
+        else if (creditsPanel != null && creditsPanel.activeSelf)
+            CloseCredits();
+    }
+
     private void OnBackgroundVideoPrepared(VideoPlayer source)
     {
         source.Play();
@@ -86,6 +121,12 @@ public class StartMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (creditsBackButton != null)
+            creditsBackButton.onClick.RemoveListener(CloseCredits);
+
+        if (optionsBackButton != null)
+            optionsBackButton.onClick.RemoveListener(CloseOptions);
+
         if (backgroundVideoPlayer != null)
         {
             backgroundVideoPlayer.prepareCompleted -= OnBackgroundVideoPrepared;
@@ -108,7 +149,43 @@ public class StartMenuController : MonoBehaviour
 
     public void OnStartClick()
     {
-        SceneManager.LoadScene("Room1");
+        SceneManager.LoadScene("Intro");
+    }
+
+    public void OpenCredits()
+    {
+        if (creditsPanel == null)
+        {
+            Debug.LogError("Assign the credits panel in the Inspector.", this);
+            return;
+        }
+
+        CloseOptions();
+        creditsPanel.SetActive(true);
+    }
+
+    public void CloseCredits()
+    {
+        if (creditsPanel != null)
+            creditsPanel.SetActive(false);
+    }
+
+    public void OpenOptions()
+    {
+        if (optionsPanel == null)
+        {
+            Debug.LogError("Assign the options panel in the Inspector.", this);
+            return;
+        }
+
+        CloseCredits();
+        optionsPanel.SetActive(true);
+    }
+
+    public void CloseOptions()
+    {
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
     }
 
     public void OnExitClick()
