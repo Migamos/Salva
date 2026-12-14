@@ -1320,20 +1320,19 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: e89c054fc90228a45904f8107c0eafc3, type: 3}
     m_FontSize: 32
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 0
-    m_MaxSize: 300
+    m_BestFit: 1
+    m_MinSize: 16
+    m_MaxSize: 64
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feito por:\r\nJ\xE9ssica Martins\r\nMiguel Ramos\r\n\r\nArte: J\xE9ssica
-    Martins\r\nPrograma\xE7\xE3o: Miguel Ramos\r\n\r\nNarra\xE7\xE3o: Maria Torres\n\nMedieval
-    Life - Minstrels and Jugglers.wav by gertraut_hecher \r\n\r\nMestrado de Design
-    e Desenvolvimento de Jogos Digitais da UBI\r\n2026 \r\nDesenvolvilmento de Jogos
-    Digitais."
+  m_Text: "Feito por:\r\nJ\xE9ssica Martins (Arte)\r\nMiguel Ramos (Programa\xE7\xE3o)\r\n\r\nNarra\xE7\xE3o:
+    Maria Torres\nMiado: Richard dos Santos\n\nMedieval Life - Minstrels and Jugglers.wav
+    by gertraut_hecher \r\n\r\nMestrado de Design e Desenvolvimento de Jogos Digitais
+    da UBI\r\n2026 \r\nDesenvolvilmento de Jogos Digitais."
 --- !u!222 &1007819485
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2639,6 +2638,7 @@ MonoBehaviour:
   creditsBackButton: {fileID: 1964031203}
   optionsPanel: {fileID: 126638293}
   optionsBackButton: {fileID: 587955913}
+  webGLVideoFileName: menu.mp4
 --- !u!114 &1960393009
 MonoBehaviour:
   m_ObjectHideFlags: 0

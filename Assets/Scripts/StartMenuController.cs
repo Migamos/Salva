@@ -10,6 +10,7 @@ public class StartMenuController : MonoBehaviour
     [SerializeField] private Button creditsBackButton;
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private Button optionsBackButton;
+    [SerializeField] private string webGLVideoFileName = "menu.mp4";
 
     private VideoPlayer backgroundVideoPlayer;
     private RawImage backgroundVideoImage;
@@ -53,11 +54,22 @@ public class StartMenuController : MonoBehaviour
             return;
         }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (string.IsNullOrWhiteSpace(webGLVideoFileName))
+        {
+            Debug.LogError("Assign the video file name (inside StreamingAssets) for WebGL.", this);
+            return;
+        }
+
+        backgroundVideoPlayer.source = VideoSource.Url;
+        backgroundVideoPlayer.url = Application.streamingAssetsPath + "/" + webGLVideoFileName;
+#else
         if (backgroundVideoPlayer.clip == null)
         {
             Debug.LogError("Assign a video clip for the start-menu background.", this);
             return;
         }
+#endif
 
         backgroundVideoTexture = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32)
         {

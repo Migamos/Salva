@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -27,6 +28,7 @@ public class IntroManager : MonoBehaviour
     [SerializeField] private RawImage videoImage;
     [SerializeField] private Button skipVideoButton;
     [SerializeField, Min(0f)] private float skipButtonDelay = 3f;
+    [SerializeField] private string webGLVideoFileName = "intro.mp4";
 
     [Header("Dialogue")]
     [SerializeField] private GameObject dialogueRoot;
@@ -51,6 +53,7 @@ public class IntroManager : MonoBehaviour
     private bool isTyping;
     private int lineIndex = -1;
     private Coroutine typingRoutine;
+    private readonly List<AudioSource> pausedSources = new List<AudioSource>();
 
     private void Awake()
     {
@@ -93,16 +96,51 @@ public class IntroManager : MonoBehaviour
             return;
         }
 
+        PauseOtherAudio();
         videoPlayer.Prepare();
+    }
+
+    private void PauseOtherAudio()
+    {
+        foreach (AudioSource source in FindObjectsOfType<AudioSource>())
+        {
+            if (source == videoAudioSource || !source.isPlaying)
+                continue;
+
+            source.Pause();
+            pausedSources.Add(source);
+        }
+    }
+
+    private void ResumeOtherAudio()
+    {
+        foreach (AudioSource source in pausedSources)
+        {
+            if (source != null)
+                source.UnPause();
+        }
+
+        pausedSources.Clear();
     }
 
     private void SetupVideo()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (string.IsNullOrWhiteSpace(webGLVideoFileName))
+        {
+            Debug.LogError("Assign the video file name (inside StreamingAssets) for WebGL.", this);
+            return;
+        }
+
+        videoPlayer.source = VideoSource.Url;
+        videoPlayer.url = Application.streamingAssetsPath + "/" + webGLVideoFileName;
+#else
         if (videoPlayer.clip == null)
         {
             Debug.LogError("Assign a video clip to the VideoPlayer.", this);
             return;
         }
+#endif
 
         videoTexture = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32)
         {
@@ -172,6 +210,7 @@ public class IntroManager : MonoBehaviour
 
         dialogueStarted = true;
         videoPlayer.Stop();
+        ResumeOtherAudio();
         videoRoot.SetActive(false);
         dialogueRoot.SetActive(true);
 
@@ -287,6 +326,8 @@ public class IntroManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        ResumeOtherAudio();
+
         if (skipVideoButton != null)
             skipVideoButton.onClick.RemoveListener(StartDialogue);
         if (advanceButton != null)
