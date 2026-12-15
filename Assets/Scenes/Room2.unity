@@ -1961,7 +1961,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.17478085, y: -0.05647421}
+  m_Offset: {x: -0.23504162, y: -0.16192889}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1971,7 +1971,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3495617, y: 4.7117186}
+  m_Size: {x: 1.4700832, y: 4.922628}
   m_EdgeRadius: 0
 --- !u!4 &1002781867
 Transform:
@@ -2318,6 +2318,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b754fe7f2d9d62c4d875c53970aa1e23, type: 3}
+--- !u!1 &1075149804 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4726026078382818685, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
+  m_PrefabInstance: {fileID: 9121795811044737166}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1094549682
 GameObject:
   m_ObjectHideFlags: 0
@@ -3940,6 +3945,33 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5555679032332035492, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
   m_PrefabInstance: {fileID: 9121795811044737166}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &1858087225 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1720595185935157138, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
+  m_PrefabInstance: {fileID: 9121795811044737166}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1858087226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858087224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50a36fd9c61fbbe47b59590afbde0829, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BookGlowEffect
+  bookIcon: {fileID: 1858087225}
+  bookPanel: {fileID: 1075149804}
+  glowDuration: 2.5
+  glowColor: {r: 0.86666673, g: 0.6627451, b: 0.47450984, a: 1}
+  tintStrength: 0.5
+  haloSize: 6
+  maxScale: 1.15
+  pulsesPerSecond: 0.8
+  newClueSound: {fileID: 8300000, guid: 576b524dc12a8a741ac9377fd02f574d, type: 3}
+  soundVolume: 1
 --- !u!1 &1881608709 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3540592286136974380, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
@@ -4054,7 +4086,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.22070765, y: 0.012763739}
+  m_Offset: {x: -0.25286865, y: -0.2766862}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -4064,7 +4096,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2577081, y: 4.5732427}
+  m_Size: {x: 1.4249458, y: 5.1521425}
   m_EdgeRadius: 0
 --- !u!4 &1913424653
 Transform:
@@ -6132,7 +6164,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5555679032332035492, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1858087226}
   m_SourcePrefab: {fileID: 100100000, guid: bf7e0ce54a1921643be0dc22da8c9a50, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

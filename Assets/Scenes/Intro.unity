@@ -256,6 +256,7 @@ MonoBehaviour:
   videoImage: {fileID: 1317743815}
   skipVideoButton: {fileID: 2071768469}
   skipButtonDelay: 3
+  webGLVideoFileName: intro.mp4
   dialogueRoot: {fileID: 1516357242}
   advanceButton: {fileID: 884597985}
   skipDialogueButton: {fileID: 447085798}
@@ -382,9 +383,6 @@ MonoBehaviour:
   - side: 1
     sprite: {fileID: 3482181614899774082, guid: aa6ef003d614c2942880ea9bf72f9328, type: 3}
     text: "\u2026 Eu n\xE3o..- "
-  - side: 1
-    sprite: {fileID: -2272062334906879014, guid: 3c8734b02f5c41644a9305847af5344b, type: 3}
-    text: "N\xE3o. Estou a mandar e eu sou o rei. Guardas, tragam a palha\xE7a!"
   - side: 1
     sprite: {fileID: -2272062334906879014, guid: 3c8734b02f5c41644a9305847af5344b, type: 3}
     text: "N\xE3o. Estou a mandar e eu sou o rei. Guardas, tragam a palha\xE7a!"

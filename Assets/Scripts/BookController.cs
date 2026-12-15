@@ -17,6 +17,10 @@ public class BookController : MonoBehaviour
 
     private static event Action EntriesChanged;
 
+    public static event Action<string> EntryUnlocked;
+
+    public static bool HasUnseenEntries { get; private set; }
+
     [SerializeField] private Entry[] entries;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -24,6 +28,13 @@ public class BookController : MonoBehaviour
     {
         unlockedEntries.Clear();
         EntriesChanged = null;
+        EntryUnlocked = null;
+        HasUnseenEntries = false;
+    }
+
+    public static void MarkEntriesSeen()
+    {
+        HasUnseenEntries = false;
     }
 
     public static void Unlock(string entryID)
@@ -36,6 +47,8 @@ public class BookController : MonoBehaviour
             return;
 
         Debug.Log($"Book entry '{id}' unlocked.");
+        HasUnseenEntries = true;
+        EntryUnlocked?.Invoke(id);
         EntriesChanged?.Invoke();
     }
 
@@ -71,7 +84,12 @@ public class BookController : MonoBehaviour
 
     private void Update()
     {
-        if (entries == null || GameManager.collectedItems == null)
+        if (entries == null)
+            return;
+
+        RefreshImages();
+
+        if (GameManager.collectedItems == null)
             return;
 
         foreach (Entry entry in entries)
@@ -121,7 +139,9 @@ public class BookController : MonoBehaviour
             if (entry == null || entry.image == null)
                 continue;
 
-            entry.image.SetActive(IsUnlocked(entry.entryID));
+            bool shouldShow = IsUnlocked(entry.entryID);
+            if (entry.image.activeSelf != shouldShow)
+                entry.image.SetActive(shouldShow);
         }
     }
 }
