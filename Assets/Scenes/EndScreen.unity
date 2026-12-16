@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Text: "Feito por:\r\nJ\xE9ssica Martins (Arte)\r\nMiguel Ramos (Programa\xE7\xE3o)\r\n\r\nNarra\xE7\xE3o:
     Maria Torres\nMiado: Richard dos Santos\n\nMedieval Life - Minstrels and Jugglers.wav
     by gertraut_hecher \r\n\r\nMestrado de Design e Desenvolvimento de Jogos Digitais
-    da UBI\r\n2026 \r\nDesenvolvilmento de Jogos Digitais."
+    da UBI\r\n2026"
 --- !u!222 &215038864
 CanvasRenderer:
   m_ObjectHideFlags: 0
